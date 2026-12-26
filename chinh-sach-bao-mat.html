@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chính sách bảo mật · NBTopLive</title>
+<meta name="theme-color" content="#0c0c10">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="NBTopLive - trang chủ"><img src="assets/logo.png" alt="NBTopLive" width="61" height="38"></a>
+    <nav aria-label="Mục chính"><a href="index.html#tinh-nang">Tính năng</a><a href="index.html#cach-dung">Cách dùng</a><a href="index.html#hoi-dap">Hỏi đáp</a></nav>
+    <a class="btn pri sm" href="index.html#tai-ve">Tải về</a>
+  </div>
+</header>
+
+<main class="doc">
+  <h1>Chính sách bảo mật</h1>
+  <p class="meta">Cập nhật lần cuối: 12/12/2026</p>
+
+  <p>Chính sách này giải thích NBTopLive (gọi là "app") xử lý những dữ liệu nào khi bạn cài và dùng app, và trang web này thu thập gì khi bạn truy cập.</p>
+
+  <h2>1. App chạy trên máy của bạn</h2>
+  <p>NBTopLive chạy trên máy tính của bạn và chỉ nhận kết nối từ chính máy đó (địa chỉ 127.0.0.1). Chúng tôi không có máy chủ nhận dữ liệu từ app và không có tài khoản người dùng.</p>
+
+  <h2>2. Dữ liệu lưu trên máy bạn</h2>
+  <p>App lưu các tệp sau trong thư mục cài đặt, trên máy bạn:</p>
+  <ul>
+    <li>Cài đặt của bạn: cấu hình hiệu ứng, kèo quà, danh sách quà, vị trí khối, thư mục media.</li>
+    <li>ID TikTok dùng lần gần nhất.</li>
+    <li>Euler API key, nếu bạn nhập.</li>
+    <li>Nhật ký người vào live và follow (thời gian, tên hiển thị, ID TikTok của người xem) trong tệp <code>joins.log</code>.</li>
+  </ul>
+  <p>Các tệp này không được gửi cho chúng tôi. Gỡ app thì bạn có thể xoá thư mục cài đặt để xoá chúng.</p>
+
+  <h2>3. Dịch vụ bên thứ ba app kết nối tới</h2>
+  <ul>
+    <li><strong>Euler Stream</strong>: app kết nối tới phiên live TikTok thông qua dịch vụ của Euler Stream. ID TikTok của kênh và Euler API key (nếu có) được gửi tới dịch vụ này.</li>
+    <li><strong>TikTok</strong>: app nhận sự kiện công khai của phiên live (quà, bình luận, lượt vào, follow, tim) và tải ảnh đại diện, ảnh quà từ máy chủ của TikTok.</li>
+    <li><strong>Google Translate</strong>: khi bật đọc lời chào hoặc đọc bình luận, nội dung cần đọc được gửi tới dịch vụ đọc giọng của Google Translate.</li>
+    <li><strong>Google Fonts</strong>: một số giao diện trong app tải phông chữ từ Google Fonts.</li>
+  </ul>
+  <p>Các dịch vụ này có chính sách bảo mật riêng mà chúng tôi không kiểm soát.</p>
+
+  <h2>4. Dữ liệu của người xem</h2>
+  <p>Tên hiển thị, ảnh đại diện, bình luận và quà của người xem là dữ liệu công khai của phiên live. App chỉ dùng chúng để hiện hiệu ứng trên màn live của bạn và ghi nhật ký vào live như mục 2. Bạn chịu trách nhiệm về cách dùng những dữ liệu này trên kênh của mình.</p>
+
+  <h2>5. Trang web này</h2>
+  <p>Trang web không dùng cookie, không dùng công cụ phân tích hay quảng cáo. Khi bạn bấm nút liên hệ (Facebook, Zalo, Gmail), bạn được chuyển sang dịch vụ đó và chính sách của dịch vụ đó được áp dụng. Tệp cài đặt được tải từ GitHub.</p>
+
+  <h2>6. Thay đổi chính sách</h2>
+  <p>Chúng tôi có thể cập nhật chính sách này. Ngày cập nhật ở đầu trang sẽ thay đổi theo.</p>
+
+  <h2>7. Liên hệ</h2>
+  <p>Nếu có câu hỏi về chính sách này, hãy liên hệ qua nút chat ở góc phải màn hình.</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><img src="assets/logo.png" alt="NBTopLive" width="128" height="80"><div>App hiệu ứng TikTok Live cho TikTok LIVE Studio.</div></div>
+    <div><h4>Sản phẩm</h4><ul><li><a href="index.html#tinh-nang">Tính năng</a></li><li><a href="index.html#cach-dung">Cách dùng</a></li><li><a href="index.html#tai-ve">Tải về</a></li></ul></div>
+    <div><h4>Pháp lý</h4><ul><li><a href="chinh-sach-bao-mat.html" aria-current="page">Chính sách bảo mật</a></li><li><a href="dieu-khoan-su-dung.html">Điều khoản sử dụng</a></li></ul></div>
+    <div class="copy">© <span id="yr">2026</span> NBTopLive. Không liên kết với TikTok.</div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
