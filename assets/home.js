@@ -1,5 +1,5 @@
 // ===== MỞ TẢI VỀ: khi đã phát hành bản cài trên GitHub thì đổi false thành true =====
-const DOWNLOAD_OPEN = false;
+const DOWNLOAD_OPEN = true;
 const RELEASE = 'https://github.com/nguyenbinhit/nbtoplive/releases/latest/download/';
 // ====================================================================================
 const el = id => document.getElementById(id), all = s => document.querySelectorAll(s);
