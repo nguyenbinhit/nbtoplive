@@ -15,3 +15,5 @@ py -3 -m http.server 4173 --bind 127.0.0.1
       npx esbuild src/stage.js --bundle --minify --format=esm --target=es2020 --legal-comments=none --alias:three=<đường dẫn three.module.js> --outfile=assets/stage.js
 
 `assets/stage.js` có chứa three.js (giấy phép MIT, © 2010-2023 three.js authors). Phông Lalezar và Be Vietnam Pro theo giấy phép SIL OFL 1.1.
+
+Trang chỉ giới thiệu vài mẫu (7 trò chơi, 8 hũ), không có nút "xem tất cả": muốn dùng hết thì tải app. Đừng đưa đủ danh sách lên trang.

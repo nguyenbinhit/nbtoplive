@@ -66,15 +66,8 @@ finds.forEach(f => { f.oninput = () => {
   cards.forEach(c => { c.hidden = !!q && !flat(c.textContent).includes(q); });
   cats.forEach(k => { const own = k.querySelectorAll('.it'), n = own.length ? [...own].filter(c => !c.hidden).length : [...k.querySelectorAll('[data-h]')].filter(b => !(b.hidden = !!q && !flat('hũ quà ' + b.title).includes(q))).length; k.hidden = !!q && !n; hit += n; });
   el('kham-pha').classList.toggle('finding', !!q);
-  el('none').hidden = !q || hit > 0; el('none').textContent = 'Chưa có tính năng nào tên “' + f.value.trim() + '”. Thử “quà”, “bình luận” hoặc “cá sấu”.';
+  el('none').hidden = !q || hit > 0; el('none').textContent = 'Không thấy “' + f.value.trim() + '” trên trang này. Trang chỉ giới thiệu một phần, app có đủ 14 trò chơi và 28 mẫu hũ.';
   if (q && f.closest('.side')) el('kham-pha').scrollIntoView();
-}; });
-
-// Xem tất cả / Thu gọn
-all('.more').forEach(b => { b.onclick = () => {
-  const k = b.closest('.cat'), few = k.classList.toggle('few');
-  b.setAttribute('aria-expanded', !few); b.textContent = few ? b.dataset.all : 'Thu gọn';
-  if (few) k.scrollIntoView();
 }; });
 
 // Thanh bên sáng theo nhóm đang xem
