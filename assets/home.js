@@ -49,7 +49,7 @@ group('[data-s]', b => { el('shot').src = 'assets/app/' + b.dataset.s + '.webp';
 // Xem một tính năng (bấm thẻ), mũi tên trái phải để lật
 const dlg = el('dlg'); let at;
 const view = c => { at = c; dlg.style.setProperty('--c', getComputedStyle(c).getPropertyValue('--c')); el('dT').textContent = c.querySelector('b').textContent; el('dP').textContent = c.querySelector('small').textContent; const v = el('dV'); v.controls = calm; v.poster = 'assets/quay/' + c.dataset.c + '.webp'; v.src = clip(c.dataset.c); if (!calm) v.play().catch(() => {}); };
-const turn = d => { const l = cards.filter(c => c.offsetParent); view(l[(l.indexOf(at) + d + l.length) % l.length]); };
+const turn = d => { const l = cards.filter(c => !c.hidden); view(l[(l.indexOf(at) + d + l.length) % l.length]); };
 cards.forEach(c => { c.onclick = () => { view(c); dlg.showModal(); }; });
 el('dA').onclick = () => turn(-1); el('dB').onclick = () => turn(1); el('dX').onclick = el('dG').onclick = () => dlg.close();
 if (DOWNLOAD_OPEN) el('dG').href = el('zip').href;
@@ -68,6 +68,13 @@ finds.forEach(f => { f.oninput = () => {
   el('kham-pha').classList.toggle('finding', !!q);
   el('none').hidden = !q || hit > 0; el('none').textContent = 'Chưa có tính năng nào tên “' + f.value.trim() + '”. Thử “quà”, “bình luận” hoặc “cá sấu”.';
   if (q && f.closest('.side')) el('kham-pha').scrollIntoView();
+}; });
+
+// Xem tất cả / Thu gọn
+all('.more').forEach(b => { b.onclick = () => {
+  const k = b.closest('.cat'), few = k.classList.toggle('few');
+  b.setAttribute('aria-expanded', !few); b.textContent = few ? b.dataset.all : 'Thu gọn';
+  if (few) k.scrollIntoView();
 }; });
 
 // Thanh bên sáng theo nhóm đang xem

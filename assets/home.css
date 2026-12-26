@@ -60,6 +60,12 @@ main h2 { font-size:clamp(30px,2.7vw,42px); line-height:1.05; }
 .none { margin-top:20px; padding:28px; border-radius:16px; background:#26222c; }
 .finding .it.big { grid-column:auto; grid-row:auto; } .finding .it.big .ph { aspect-ratio:16/11; flex:1 0 auto; } .finding .it.big b { font:800 15.5px/1.3 var(--doc); padding:11px 14px 13px; } .finding .it.big small { display:none; }
 
+/* ===== Khung thu gọn: vài mẫu trước, bấm "Xem tất cả" mới bung (đang tìm thì hiện mọi kết quả) ===== */
+.more { display:flex; width:fit-content; margin:16px auto 0; min-height:48px; } .finding .more { display:none; }
+#kham-pha:not(.finding) .few .it:nth-child(n+8), #kham-pha:not(.finding) .few .pick button:nth-child(n+9) { display:none; }
+.few .it.big:not(:first-child) { grid-column:auto; grid-row:auto; } .few .it.big:not(:first-child) .ph { aspect-ratio:16/11; flex:1 0 auto; } .few .it.big:not(:first-child) b { font:800 15.5px/1.3 var(--doc); padding:11px 14px 13px; } .few .it.big:not(:first-child) small { display:none; }
+@media (max-width:1180px) { #kham-pha:not(.finding) .few .it:nth-child(n+6) { display:none; } }
+
 /* ===== Hũ quà ===== */
 .hub { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:20px; margin-top:16px; align-items:stretch; }
 .jarbox { display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:14px; background:#3b1d66; padding:18px 18px 16px; } .jarbox img { height:min(360px,56vw); width:auto; object-fit:contain; } .jarbox img.pop { animation:pop .4s var(--out); } .jarbox figcaption { font:400 28px/1.1 var(--to); color:#fff; margin-top:10px; }
@@ -98,3 +104,4 @@ dialog video { width:100%; height:min(660px,calc(100dvh - 32px)); object-fit:cov
   dialog[open] { display:block; overflow-y:auto; } dialog video { height:56dvh; } .dt { padding:18px 18px 20px; } .dt p { margin:6px 0 16px; }
 }
 @media (prefers-reduced-motion:reduce) { .gl #spot video { opacity:0; } }
+#kham-pha:not(.finding) .few .pick { grid-template-columns:repeat(4,1fr); }
