@@ -3,468 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NBTopLive · Hiệu ứng TikTok Live 3D cho TikTok LIVE Studio</title>
-<meta name="description" content="Quà bay, hũ quà 3D, chào người vào live, cá sấu, đánh boss, vòng quay, kéo co… 14 mini game với người xem. Một link overlay dán vào TikTok LIVE Studio.">
-<meta name="theme-color" content="#0e0e13">
+<title>NBTopLive · Hiệu ứng 3D và mini game cho TikTok Live</title>
+<meta name="description" content="Quà bay, hũ quà 3D, lời chào và 14 mini game người xem chơi bằng bình luận. Dán một link vào TikTok LIVE Studio là chạy.">
+<meta name="theme-color" content="#19161e">
+<meta property="og:title" content="NBTopLive · Hiệu ứng 3D và mini game cho TikTok Live">
+<meta property="og:description" content="Người xem tặng quà, màn live nổ tung.">
 <link rel="icon" type="image/png" href="assets/icon.png">
-<link rel="preload" as="image" href="assets/demo/live-demo.jpg">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-vi.woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
-<style>
-  body { overflow-x:hidden; }
-  :root { --side:248px; --pad:28px; --c-qua:#fe2c55; --c-chao:#8b5cf6; --c-game:#25f4ee; --c-bxh:#ffb020; }
-
-  /* ===== Thanh bên ===== */
-  .side { position:fixed; inset:0 auto 0 0; width:var(--side); z-index:40; background:var(--bg2); border-right:1px solid var(--line); display:flex; flex-direction:column; padding:18px 14px; gap:6px; overflow-y:auto; }
-  .side .logo { display:flex; align-items:center; gap:10px; padding:4px 8px 16px; text-decoration:none; font-weight:800; font-size:17px; }
-  .side .grp { font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); padding:14px 10px 6px; }
-  .side a.nv { display:flex; align-items:center; gap:12px; min-height:42px; padding:8px 10px; border-radius:var(--r); text-decoration:none; color:var(--sub); font-size:14.5px; font-weight:600; transition:background .15s, color .15s; }
-  .side a.nv svg { flex:none; width:20px; height:20px; }
-  .side a.nv:hover { background:var(--card2); color:var(--text); }
-  .side a.nv.on { background:var(--gold-t); color:var(--gold); }
-  .side a.nv em { margin-left:auto; font-style:normal; font-size:12px; color:var(--mute); background:var(--card2); padding:1px 7px; border-radius:8px; }
-  .side .bot { margin-top:auto; padding-top:16px; border-top:1px solid var(--line); display:grid; gap:10px; }
-  .side .bot p { margin:0; font-size:12.5px; color:var(--mute); line-height:1.5; }
-  .mbar { display:none; }
-
-  .main { margin-left:var(--side); min-width:0; }
-  .in { padding:0 var(--pad); }
-  section { padding:48px 0; border-top:1px solid var(--line); }
-  .sh { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:22px; flex-wrap:wrap; }
-  .sh h2 { font-size:clamp(24px,2.4vw,32px); letter-spacing:-.02em; }
-  .sh p { margin:6px 0 0; color:var(--sub); }
-
-  /* ===== Thanh trên cùng: tiêu đề + tìm ===== */
-  .tbar { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:22px var(--pad) 0; }
-  .tbar h1 { font-size:clamp(22px,2vw,28px); letter-spacing:-.02em; }
-  .tbar h1 span { color:var(--gold); }
-  .search { position:relative; width:min(380px,100%); }
-  .search svg { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--mute); pointer-events:none; }
-  .search input { width:100%; min-height:46px; padding:10px 14px 10px 42px; border-radius:var(--r); border:1px solid var(--line2); background:var(--card); color:var(--text); font:15px var(--font); }
-  .search input:focus { outline:none; border-color:var(--gold); }
-
-  /* ===== Khu nổi bật ===== */
-  .hero { padding:20px 0 28px; border:0; }
-  .row { display:grid; grid-template-columns:minmax(320px,.9fr) minmax(0,1.6fr); gap:16px; }
-  .hl { background:var(--card); border:1px solid var(--line); border-top:3px solid var(--gold); border-radius:var(--r); padding:clamp(24px,2.8vw,44px); display:flex; flex-direction:column; justify-content:center; }
-  .badge { align-self:flex-start; display:inline-flex; align-items:center; gap:8px; padding:5px 11px; border-radius:var(--r); background:rgba(37,244,238,.1); color:var(--cyan); font-size:13px; font-weight:700; }
-  .badge b { width:8px; height:8px; border-radius:50%; background:var(--gold); animation:blink 1.2s infinite; }
-  @keyframes blink { 50% { opacity:.25 } }
-  .hl h1 { font-size:clamp(32px,3vw,48px); text-wrap:balance; line-height:1.05; font-weight:800; letter-spacing:-.035em; margin:18px 0 0; }
-  .hl h1 span { color:var(--gold); }
-  .hl .lead { color:var(--sub); font-size:clamp(15.5px,1.15vw,18px); margin:16px 0 26px; }
-  .hl .meta { margin:12px 0 0; font-size:13.5px; color:var(--mute); }
-  .hl .meta a { color:var(--sub); text-decoration:underline; text-underline-offset:3px; }
-  .sh .search { margin-left:auto; }
-  .mdl { display:none; }
-  .cta { display:flex; gap:10px; flex-wrap:wrap; }
-  .btn.big { min-height:56px; padding:14px 26px; font-size:17px; }
-  .chk { display:grid; gap:8px; margin-top:24px; color:var(--sub); font-size:14px; }
-  .chk span { display:flex; align-items:center; gap:8px; }
-  .chk svg { color:var(--cyan); flex:none; }
-
-  .feat { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:16px; min-height:600px; }
-  .tile { position:relative; border-radius:var(--r); overflow:hidden; border:1px solid var(--line); background:#111; text-decoration:none; isolation:isolate; }
-  .tile.big { grid-row:span 2; }
-  .tile .bg { position:absolute; inset:-20px; background:url(assets/demo/live-demo.jpg) center 40%/cover; filter:blur(10px) brightness(.5) saturate(1.3); z-index:-1; }
-  .tile video { position:absolute; transition:transform .6s cubic-bezier(.2,.8,.2,1); }
-  .tile video { inset:0; width:100%; height:100%; object-fit:cover; }
-  .tile img, .card .ph img { position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:var(--p); transform-origin:var(--p); transform:scale(var(--z,1)); transition:transform .6s cubic-bezier(.2,.8,.2,1); }
-  .tile:hover img, .card:hover .ph img { transform:scale(calc(var(--z,1)*1.08)); }
-  .tile .cap { position:absolute; left:0; right:0; bottom:0; padding:44px 18px 16px; background:rgba(0,0,0,.0); }
-  .tile .cap::before { content:''; position:absolute; inset:0; background:rgba(8,8,12,.62); clip-path:inset(40% 0 0 0); z-index:-1; }
-  .tile h3 { font-size:clamp(18px,1.6vw,24px); font-weight:800; text-shadow:0 2px 8px rgba(0,0,0,.6); }
-  .tile p { margin:2px 0 0; font-size:14px; color:#ddd; text-shadow:0 1px 6px rgba(0,0,0,.7); }
-  .tile .k { position:absolute; left:12px; top:12px; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:800; padding:4px 9px; border-radius:8px; background:var(--gold); color:#fff; }
-  .tile .k.g { background:var(--cyan); color:#05211f; } .tile .k.c { background:var(--violet); }
-
-  .nums { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:16px; }
-  .nums div { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:16px 20px; display:flex; align-items:baseline; gap:12px; }
-  .nums b { font-size:32px; font-weight:800; letter-spacing:-.03em; color:var(--gold); line-height:1; }
-  .nums div:nth-child(2n) b { color:var(--cyan); }
-  .nums span { color:var(--sub); font-size:14.5px; font-weight:600; }
-
-  /* ===== Khám phá (kiểu cửa hàng) ===== */
-  .chips { display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:26px; scrollbar-width:thin; }
-  .chips button { flex:none; display:inline-flex; align-items:center; gap:8px; min-height:42px; padding:8px 14px; border-radius:var(--r); border:1px solid var(--line2); background:var(--card); color:var(--text); font:600 14px var(--font); cursor:pointer; transition:.15s; }
-  .chips button i { width:10px; height:10px; border-radius:50%; background:var(--cc); }
-  .chips button small { color:var(--mute); font-weight:700; }
-  .chips button:hover { border-color:var(--cc); }
-  .chips button[aria-pressed=true] { background:var(--cc); border-color:var(--cc); color:#fff; } .chips button[aria-pressed=true] small { color:inherit; opacity:.8; }
-  .chips button[data-g=game][aria-pressed=true] { color:#05211f; }
-
-  .shelf { margin-bottom:34px; }
-  .shelf[hidden] { display:none; }
-  .shelf .hd { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
-  .shelf h3 { display:flex; align-items:center; gap:10px; font-size:19px; }
-  .shelf h3 i { width:30px; height:30px; border-radius:9px; display:grid; place-items:center; background:var(--cc); color:#fff; }
-  .shelf[data-g=game] h3 i { color:#05211f; }
-  .shelf .more { min-height:40px; padding:6px 12px; border-radius:var(--r); border:1px solid var(--line2); background:none; color:var(--sub); font:600 14px var(--font); cursor:pointer; }
-  .shelf .more:hover { color:var(--text); border-color:var(--cc); }
-  .track { display:grid; grid-auto-flow:column; grid-auto-columns:232px; gap:14px; overflow-x:auto; padding-bottom:6px; scroll-snap-type:x mandatory; scrollbar-width:thin; }
-  .track > * { scroll-snap-align:start; }
-  .shelf.open .track { grid-auto-flow:row; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); overflow:visible; }
-  .card { position:relative; background:var(--card); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; transition:transform .25s, border-color .2s; display:flex; flex-direction:column; }
-  .card:hover { transform:translateY(-4px); border-color:var(--cc); }
-  .card[hidden] { display:none; }
-  .card .ph { position:relative; aspect-ratio:4/3; overflow:hidden; isolation:isolate; background:var(--card2); }
-  .card .ph .bg { position:absolute; inset:-16px; background:url(assets/demo/live-demo.jpg) center 40%/cover; filter:blur(9px) brightness(.45) saturate(1.3); z-index:-1; }
-  .card .ph .ico { position:absolute; inset:0; display:grid; place-items:center; color:var(--cc); }
-  .card .ph .ico svg { width:56px; height:56px; filter:drop-shadow(0 6px 18px rgba(0,0,0,.5)); }
-  .card .tx { padding:12px 14px 14px; flex:1; }
-  .card h4 { margin:0; font-size:15.5px; }
-  .card p { margin:4px 0 0; font-size:13.5px; color:var(--sub); line-height:1.5; }
-  .card .tg { position:absolute; left:10px; top:10px; z-index:1; font-size:11px; font-weight:800; padding:2px 7px; border-radius:8px; background:var(--cc); color:#fff; }
-  .shelf[data-g=game] .card .tg { color:#05211f; }
-  .empty { color:var(--sub); padding:20px 0; }
-
-  /* ===== Banner tải app ===== */
-  .banner { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:22px; padding:18px 22px; margin:6px 0 40px; background:var(--card); border:1px solid var(--line2); border-left:4px solid var(--gold); border-radius:var(--r); }
-  .banner .ic { width:56px; height:56px; border-radius:var(--r); background:var(--gold-t); color:var(--gold); display:grid; place-items:center; }
-  .banner h3 { font-size:18px; }
-  .banner p { margin:4px 0 0; color:var(--sub); font-size:14px; }
-
-  /* ===== Các bước + tải về ===== */
-  .dl { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:20px; }
-  .steps { display:grid; gap:12px; counter-reset:s; }
-  .st { display:grid; grid-template-columns:48px 1fr; gap:16px; padding:20px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); }
-  .st::before { counter-increment:s; content:counter(s); width:48px; height:48px; border-radius:var(--r); display:grid; place-items:center; background:var(--gold-t); color:var(--gold); font-weight:800; font-size:20px; }
-  .st h3 { font-size:17px; margin-bottom:4px; }
-  .st p { margin:0; color:var(--sub); font-size:14.5px; }
-  .dlbox { background:var(--card); border:1px solid var(--line); border-top:3px solid var(--gold); border-radius:var(--r); padding:clamp(24px,3vw,40px); min-width:0; }
-  .dlbox h3 { font-size:clamp(22px,2.2vw,30px); letter-spacing:-.02em; }
-  .dlbox .lb { font-size:13px; color:var(--sub); margin:20px 0 8px; font-weight:600; }
-  .cmd { display:flex; border:1px solid var(--line2); border-radius:var(--r); background:#09090d; overflow:hidden; }
-  .cmd code { flex:1; min-width:0; background:none; border:0; padding:15px 16px; white-space:nowrap; overflow-x:auto; font-size:13px; color:var(--cyan); }
-  .cmd button { flex:none; border:0; background:var(--gold); color:#fff; font:700 14px var(--font); padding:0 20px; cursor:pointer; min-width:104px; }
-  .cmd button:hover { background:var(--gold-d); }
-  .way { margin-top:18px; padding:18px; background:var(--bg2); border:1px solid var(--line); border-radius:var(--r); }
-  .way .wh { display:flex; align-items:center; gap:10px; margin-bottom:12px; font-size:16px; }
-  .way .n { width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:var(--gold); color:#fff; font-weight:800; font-size:14px; }
-  .way em { font-style:normal; font-size:12px; font-weight:700; color:var(--cyan); background:rgba(37,244,238,.1); padding:2px 8px; border-radius:8px; }
-  .way p { margin:12px 0 0; color:var(--sub); font-size:14.5px; }
-  .dlz { width:100%; }
-  .cmd code { white-space:normal !important; word-break:break-all; overflow:visible !important; line-height:1.5; }
-  .dlbox .alt { margin-top:16px; color:var(--sub); font-size:14.5px; }
-  .dlbox .alt a { color:var(--text); }
-
-  .faq { display:grid; grid-template-columns:1fr 1fr; gap:0 32px; }
-  .faq details { border-bottom:1px solid var(--line); }
-  .faq summary { list-style:none; cursor:pointer; padding:18px 0; font-weight:600; display:flex; justify-content:space-between; gap:16px; }
-  .faq summary::-webkit-details-marker { display:none; }
-  .faq summary::after { content:'+'; color:var(--gold); font-size:22px; line-height:1; transition:transform .2s; }
-  .faq details[open] summary::after { transform:rotate(45deg); }
-  .faq details p { margin:0 0 18px; color:var(--sub); }
-
-  .foot .wrap { max-width:none; padding:0 var(--pad); }
-  .toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,16px); opacity:0; padding:10px 16px; border-radius:var(--r); background:var(--card2); border:1px solid var(--line2); font-size:14px; transition:.2s; pointer-events:none; z-index:70; }
-  .toast.show { opacity:1; transform:translate(-50%,0); }
-
-  @media (max-width:1300px) {
-    .row { grid-template-columns:1fr; }
-    .feat { min-height:0; height:620px; }
-  }
-  @media (max-width:1100px) {
-    :root { --side:0px; --pad:20px; }
-    .side { width:270px; transform:translateX(-100%); transition:transform .25s; box-shadow:20px 0 60px rgba(0,0,0,.5); }
-    body.nav-open .side { transform:none; }
-    .mbar { display:flex; position:sticky; top:0; z-index:35; align-items:center; justify-content:space-between; gap:12px; padding:10px 16px; background:rgba(14,14,19,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
-    .mbar button { width:44px; height:44px; border-radius:var(--r); border:1px solid var(--line2); background:var(--card); color:var(--text); display:grid; place-items:center; cursor:pointer; }
-    .scrim { position:fixed; inset:0; z-index:39; background:rgba(0,0,0,.55); display:none; }
-    body.nav-open .scrim { display:block; }
-    .nums { grid-template-columns:repeat(2,1fr); }
-    .dl { grid-template-columns:1fr; }
-  }
-  @media (max-width:720px) {
-    .sh .search { margin-left:0; }
-    .mdl { display:flex; position:fixed; left:12px; right:76px; bottom:12px; z-index:40; min-height:52px; align-items:center; justify-content:center; gap:8px; border-radius:var(--r); background:var(--gold); color:#fff; font-weight:800; box-shadow:0 8px 24px rgba(0,0,0,.45); text-decoration:none; transition:transform .25s, opacity .25s; }
-    .mdl.off { transform:translateY(140%); opacity:0; pointer-events:none; }
-    body { padding-bottom:76px; }
-    .search { width:100%; }
-    .feat { height:auto; grid-template-columns:1fr 1fr; grid-template-rows:auto; gap:10px; }
-    .tile.big { grid-column:1/-1; grid-row:auto; aspect-ratio:9/14; }
-    .tile:not(.big) { aspect-ratio:3/4; }
-    .tile .cap { padding:30px 12px 12px; } .tile p { font-size:12.5px; }
-    .nums { gap:10px; } .nums div { padding:12px 14px; } .nums b { font-size:26px; }
-    .track { grid-auto-columns:62%; }
-    .shelf.open .track { grid-template-columns:1fr 1fr; gap:10px; }
-    .banner { grid-template-columns:1fr; text-align:left; } .banner .ic { display:none; }
-    .faq { grid-template-columns:1fr; }
-    .cmd button { min-width:0; padding:0 14px; } .way { padding:14px; }
-  }
-  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
-</style>
+<link rel="stylesheet" href="assets/home.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
-
-<aside class="side" id="side" aria-label="Danh mục">
-  <a class="logo" href="#top"><img src="assets/logo.png" alt="" width="54" height="34">NBTopLive</a>
-  <div class="grp">Khám phá</div>
-  <a class="nv on" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Trang chủ</a>
-  <a class="nv" href="#kham-pha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Tính năng<em>32</em></a>
-  <a class="nv" href="#cach-dung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Cài &amp; tải về</a>
-  <a class="nv" href="#hoi-dap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg>Hỏi đáp</a>
-  <div class="grp">Danh mục</div>
-  <a class="nv" href="#kham-pha" data-go="qua"><svg viewBox="0 0 24 24" fill="none" stroke="var(--c-qua)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M7.5 8a2.5 2.5 0 1 1 4.5-1.5A2.5 2.5 0 1 1 16.5 8"/></svg>Quà &amp; hiệu ứng<em>8</em></a>
-  <a class="nv" href="#kham-pha" data-go="chao"><svg viewBox="0 0 24 24" fill="none" stroke="var(--c-chao)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Chào &amp; tương tác<em>8</em></a>
-  <a class="nv" href="#kham-pha" data-go="game"><svg viewBox="0 0 24 24" fill="none" stroke="var(--c-game)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>Mini game<em>14</em></a>
-  <a class="nv" href="#kham-pha" data-go="bxh"><svg viewBox="0 0 24 24" fill="none" stroke="var(--c-bxh)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Bảng xếp hạng<em>2</em></a>
-  <div class="grp">Thông tin</div>
-  <a class="nv" href="chinh-sach-bao-mat.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg>Bảo mật</a>
-  <a class="nv" href="dieu-khoan-su-dung.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6"/></svg>Điều khoản</a>
-  <div class="bot">
-    <a class="btn pri" href="https://github.com/nguyenbinhit/nbtoplive/releases/latest/download/NBTopLive-CaiDat.zip" download">Tải về dùng thử</a>
-    <p>Cho Windows 64-bit. Dùng với TikTok LIVE Studio.</p>
-  </div>
+<body id="top">
+<a class="skip" href="#kham-pha">Tới phần tính năng</a>
+<div class="app">
+<header class="top"><div>
+  <a class="logo" href="#top" aria-label="NBTopLive, trang chủ"><img src="assets/logo.png" alt="" width="74" height="46"></a>
+  <nav aria-label="Mục chính"><a href="#qua">Quà</a><a href="#chao">Chào và tương tác</a><a href="#tro-choi">Trò chơi</a><a href="#hu-qua">Hũ quà</a><a href="#cai-dat">Cài đặt</a><a href="#hoi-dap">Hỏi đáp</a></nav>
+  <a class="btn red sm" href="https://zalo.me/0334679170" target="_blank" rel="noopener">Nhận license key</a>
+</div></header>
+<aside class="side" aria-label="Điều hướng">
+  <a class="logo" href="#top" aria-label="NBTopLive, đầu trang"><img src="assets/logo.png" alt="" width="118" height="74"></a>
+  <nav class="tiles" aria-label="Nhóm tính năng">
+    <a class="c-qua" href="#qua"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2 0-5-.6-5-2.6C7 2.600 11 2.800 12 7c1-4.200 5-4.400 5-2.600C17 6.400 14 7 12 7z"/></svg>Quà và hiệu ứng</a>
+    <a class="c-chao" href="#chao"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.100L4 20l1-4.600A8 8 0 1 1 21 12z"/><path d="M12.500 15.500c-3-2-3.700-3.200-3.700-4.500a1.900 1.900 0 0 1 3.700-.7 1.900 1.900 0 0 1 3.700.7c0 1.300-.7 2.500-3.700 4.500z"/></svg>Chào và tương tác</a>
+    <a class="c-game" href="#tro-choi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5.500c-.3 3-1 5.500-3 5.500-1.600 0-2.200-2.500-4-2.500H9C7.200 15.500 6.600 18 5 18c-2 0-2.700-2.500-3-5.500A5 5 0 0 1 7 7zM8 10v3M6.500 11.500h3M15.500 11h.01M17.500 13h.01"/></svg>Trò chơi</a>
+    <a class="c-hu" href="#hu-qua"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3H7zM8 6c0 2-3 2.500-3 6v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6c0-3.500-3-4-3-6M5 13c3-1.500 5 1.500 8 0s4-1 6-.5"/></svg>Hũ quà</a>
+  </nav>
+  <nav class="links" aria-label="Hướng dẫn"><a href="#cai-dat"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></svg>Cài đặt</a><a href="#hoi-dap"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.8.400-1 .9-1 1.700M12 17h.01"/></svg>Hỏi đáp</a></nav>
+  <div class="key"><b>Mở khoá mọi hiệu ứng cho kênh của bạn</b><a class="btn red sm" href="https://zalo.me/0334679170" target="_blank" rel="noopener">Nhận license key</a></div>
 </aside>
-<div class="scrim" id="scrim"></div>
-
-<div class="main" id="top">
-<div class="mbar">
-  <button type="button" id="menu" aria-label="Mở danh mục" aria-controls="side" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <img src="assets/logo.png" alt="NBTopLive" width="54" height="34">
-  <a class="btn pri sm" href="#cach-dung">Tải về</a>
-</div>
-
-
+<div>
 <main>
-<section class="hero">
-  <div class="in row">
+<section class="hero" aria-label="Giới thiệu">
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="hin">
     <div class="hl">
-      <span class="badge"><b></b>Dùng với TikTok LIVE Studio</span>
-      <h1>Người xem tặng quà,<br><span>màn live nổ tung.</span></h1>
-      <p class="lead">Quà bay, hũ quà 3D, chào người vào live và 14 mini game người xem chơi bằng bình luận. Dán một link vào TikTok LIVE Studio là chạy.</p>
-      <div class="cta">
-        <a class="btn pri big" href="https://github.com/nguyenbinhit/nbtoplive/releases/latest/download/NBTopLive-CaiDat.zip" download><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Tải về cho Windows</a>
-        <a class="btn ghost big" href="#kham-pha">Xem tính năng</a>
-      </div>
-      <p class="meta">File .zip khoảng 250 MB · Windows 64-bit · <a href="#cach-dung">Cách cài</a></p>
-      <div class="chk">
-        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Bắn quà thử không tốn xu</span>
-        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Không cần đăng nhập TikTok</span>
-        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Kèm sẵn Node, cài là chạy</span>
-      </div>
+      <h1>Người xem tặng quà, màn live nổ tung.</h1>
+      <p>Hiệu ứng quà 3D, lời chào và 14 mini game người xem chơi bằng bình luận. Dán một link vào TikTok LIVE Studio là chạy.</p>
+      <div class="cta"><a class="btn red" href="https://zalo.me/0334679170" target="_blank" rel="noopener">Nhận license key</a><a class="btn line" href="#kham-pha">Xem tính năng</a></div>
     </div>
-
-    <div class="feat">
-      <a class="tile big" href="#kham-pha" data-go="qua">
-        <video src="assets/demo/live-demo.webm" poster="assets/demo/live-demo.jpg" muted autoplay loop playsinline preload="auto" aria-label="Quay màn hình một buổi live thật đang dùng NBTopLive"></video>
-        <span class="k">LIVE thật</span>
-        <div class="cap"><h3>Live thật</h3><p>Cá sấu 3D và hũ quà trên màn live</p></div>
-      </a>
-      <a class="tile" href="#kham-pha" data-go="qua">
-        <div class="bg"></div>
-        <img src="assets/demo/hu-qua.webp" alt="Hũ quà 3D với nhân vật chibi" style="--p:78% 87%;--z:2">
-        <span class="k">Quà</span>
-        <div class="cap"><h3>Hũ quà 3D</h3><p>Quà rơi vào bể, nằm lại cả buổi</p></div>
-      </a>
-      <a class="tile" href="#kham-pha" data-go="game">
-        <div class="bg"></div>
-        <img src="assets/demo/ca-sau.webp" alt="Cá sấu khám răng 3D" style="--p:45% 72%;--z:1.2">
-        <span class="k g">Mini game</span>
-        <div class="cap"><h3>Mini game</h3><p>Cá sấu, đánh boss, kéo co, vòng quay…</p></div>
-      </a>
-      <a class="tile" href="#kham-pha" data-go="chao">
-        <div class="bg"></div>
-        <img src="assets/demo/chao.webp" alt="Huy hiệu chào người vào live" style="--p:50% 60%;--z:1.3">
-        <span class="k c">Chào</span>
-        <div class="cap"><h3>Chào người vào</h3><p>Huy hiệu, tên và giọng đọc lời chào</p></div>
-      </a>
-    </div>
-  </div>
-  <div class="in"><div class="nums">
-    <div><b>14</b><span>mini game với người xem</span></div>
-    <div><b>8</b><span>hiệu ứng quà</span></div>
-    <div><b>8</b><span>kiểu chào &amp; tương tác</span></div>
-    <div><b>1</b><span>link overlay là đủ</span></div>
-  </div></div>
-</section>
-
-<section id="kham-pha">
-  <div class="in">
-    <div class="sh"><div><h2>Khám phá tính năng</h2><p>Ảnh trên thẻ chụp trực tiếp từ overlay của app. Bật, tắt và chỉnh từng mục trong trang Cài đặt.</p></div><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="q" placeholder="Tìm tính năng: cá sấu, hũ quà, đọc bình luận…" aria-label="Tìm tính năng" autocomplete="off"></label></div>
-    <div class="chips" id="chips" role="group" aria-label="Lọc theo danh mục"></div>
-    <div id="shelves"></div>
-    <p class="empty" id="empty" hidden>Không thấy tính năng nào khớp. Thử từ khác, ví dụ "quà" hoặc "game".</p>
-
-    <div class="banner">
-      <span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
-      <div><h3>Chạy trên máy tính Windows của bạn</h3><p>Cài bằng 1 dòng lệnh · Dán link vào TikTok LIVE Studio · Bắn quà thử không tốn xu</p></div>
-      <a class="btn pri" href="https://github.com/nguyenbinhit/nbtoplive/releases/latest/download/NBTopLive-CaiDat.zip" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Tải về</a>
+    <div id="spot"><video id="live" src="assets/demo/live-demo.webm" poster="assets/demo/live-demo.jpg" width="382" height="820" muted loop playsinline preload="auto" aria-label="Quay màn hình một buổi live thật đang dùng NBTopLive"></video></div>
+    <div class="try">
+      <b id="tryL">Tặng thử một món</b>
+      <div class="gifts" role="group" aria-labelledby="tryL">
+        <button type="button" data-gift="tim"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="" width="58" height="58">Trái tim</button>
+        <button type="button" data-gift="banh"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="" width="58" height="58">Donut</button>
+        <button type="button" data-gift="vuong"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="" width="58" height="58">Vương miện</button>
+        <button type="button" data-gift="kim"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="" width="58" height="58">Kim cương</button>
+        <button type="button" data-gift="hop"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="" width="58" height="58">Hộp quà</button>
+      </div>
+      <output id="count" aria-live="polite">Chưa tặng món nào, chưa tốn xu nào.</output>
     </div>
   </div>
 </section>
 
-<section id="cach-dung">
-  <div class="in">
-    <div class="sh"><div><h2>Lên sóng trong 3 bước</h2><p>Cài một lần, mỗi buổi live chỉ cần bấm START.</p></div></div>
-    <div class="dl">
-      <div class="steps">
-        <div class="st"><div><h3>Cài NBTopLive</h3><p>Dán dòng lệnh cài vào PowerShell, hoặc tải file zip rồi bấm <code>CAI DAT.bat</code>. Biểu tượng NBTopLive hiện ngoài Desktop.</p></div></div>
-        <div class="st"><div><h3>Dán link overlay</h3><p>TikTok LIVE Studio: Thêm nguồn → Liên kết, dán <code>localhost:3000/overlay.html</code>, khung 1080×1920.</p></div></div>
-        <div class="st"><div><h3>Nhập ID, bấm START</h3><p>Gõ ID TikTok của bạn rồi bấm START. Dùng Bắn quà thử để xem trước hiệu ứng.</p></div></div>
-      </div>
-      <div class="dlbox" id="tai-ve">
-        <h3>Tải về, dán link, lên sóng.</h3>
-        <p style="color:var(--sub);margin:8px 0 0">Chọn 1 trong 2 cách. Cần Windows 64-bit.</p>
-        <div class="way">
-          <div class="wh"><span class="n">1</span><b>Tải file zip</b><em>Dễ nhất</em></div>
-          <a class="btn pri big dlz" href="https://github.com/nguyenbinhit/nbtoplive/releases/latest/download/NBTopLive-CaiDat.zip" download><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Tải về NBTopLive</a>
-          <p>File .zip khoảng 250 MB. Giải nén, bấm đúp <strong>CAI DAT.bat</strong>. Nếu Windows cảnh báo, chọn More info → Run anyway.</p>
-        </div>
-        <div class="way">
-          <div class="wh"><span class="n">2</span><b>Cài bằng PowerShell</b><em>1 dòng lệnh</em></div>
-          <p style="margin:0 0 10px">Bấm Start, gõ <strong>PowerShell</strong>, mở lên, dán dòng lệnh rồi nhấn Enter. Bộ cài tự tải, kiểm tra mã SHA256 rồi cài.</p>
-          <div class="cmd"><code id="cmd">irm https://github.com/nguyenbinhit/nbtoplive/releases/latest/download/cai.ps1 | iex</code><button type="button" id="copy">Sao chép</button></div>
-        </div>
-      </div>
-    </div>
+<section aria-labelledby="nb">
+  <h2 id="nb">Nổi bật</h2>
+  <div class="bento">
+    <a class="pic" href="#hu-qua"><img src="assets/art/to-hu.webp" alt="" width="1100" height="760" loading="lazy" decoding="async"><span><b>Hũ quà 3D</b>Quà rơi vào hũ, nằm lại cả buổi</span></a>
+    <a class="pic" href="#tro-choi"><img src="assets/art/to-game.webp" alt="" width="1100" height="760" loading="lazy" decoding="async"><span><b>14 mini game</b>Cả phòng chơi bằng bình luận</span></a>
+    <a class="pic" href="#chao"><img src="assets/art/to-tym.webp" alt="" width="1100" height="760" loading="lazy" decoding="async"><span><b>Tym đội lên cấp</b>Tên và avatar thật của fan</span></a>
+    <a class="pic" href="#chao"><img src="assets/art/to-chao.webp" alt="" width="1100" height="760" loading="lazy" decoding="async"><span><b>Chào khán giả</b>Gọi tên từng người vào live</span></a>
   </div>
 </section>
 
-<section id="hoi-dap">
-  <div class="in">
-    <div class="sh"><div><h2>Câu hỏi thường gặp</h2></div></div>
-    <div class="faq">
-      <div>
-        <details><summary>Thêm overlay vào TikTok LIVE Studio thế nào?</summary><p>Trong TikTok LIVE Studio, chọn Thêm nguồn → Liên kết. Dán link <code>http://localhost:3000/overlay.html</code>, khung 1080×1920. Link có sẵn trong mục Kết nối của app để sao chép.</p></details>
-        <details><summary>Có cần đăng nhập tài khoản TikTok không?</summary><p>Không. App chỉ cần ID TikTok của kênh đang live để nhận quà, bình luận, lượt vào và tim.</p></details>
-        <details><summary>Muốn thử hiệu ứng mà không tốn xu?</summary><p>Mở mục Bắn quà thử và bấm một món quà. Overlay chạy y như quà thật.</p></details>
-      </div>
-      <div>
-        <details><summary>Windows báo "Windows protected your PC" thì làm sao?</summary><p>Bộ cài chưa có chữ ký số nên Windows có thể cảnh báo. Bấm More info rồi Run anyway để tiếp tục.</p></details>
-        <details><summary>Dùng video, ảnh của riêng mình được không?</summary><p>Được. Video chào, video tym đội, video follow và ảnh đều lấy từ thư mục trên máy bạn.</p></details>
-        <details><summary>Cập nhật bản mới thế nào?</summary><p>Chạy lại dòng lệnh cài. Key, cài đặt, kèo quà và media của bạn được giữ nguyên.</p></details>
+<section id="kham-pha" aria-labelledby="kp">
+  <div class="exh"><h2 id="kp">Khám phá</h2><label class="find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="find" placeholder="Tìm tính năng, trò chơi" aria-label="Tìm tính năng, trò chơi" autocomplete="off"></label></div>
+  <nav class="chips" aria-label="Nhảy tới nhóm"><a class="c-qua" href="#qua"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2 0-5-.6-5-2.6C7 2.600 11 2.800 12 7c1-4.200 5-4.400 5-2.600C17 6.400 14 7 12 7z"/></svg>Quà và hiệu ứng <i>9</i></a><a class="c-chao" href="#chao"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.100L4 20l1-4.600A8 8 0 1 1 21 12z"/><path d="M12.500 15.500c-3-2-3.700-3.200-3.700-4.500a1.900 1.900 0 0 1 3.700-.7 1.900 1.900 0 0 1 3.700.7c0 1.300-.7 2.500-3.700 4.500z"/></svg>Chào và tương tác <i>9</i></a><a class="c-game" href="#tro-choi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5.500c-.3 3-1 5.500-3 5.500-1.600 0-2.200-2.500-4-2.500H9C7.200 15.500 6.600 18 5 18c-2 0-2.700-2.500-3-5.500A5 5 0 0 1 7 7zM8 10v3M6.500 11.500h3M15.500 11h.01M17.500 13h.01"/></svg>Trò chơi <i>14</i></a><a class="c-hu" href="#hu-qua"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3H7zM8 6c0 2-3 2.500-3 6v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6c0-3.500-3-4-3-6M5 13c3-1.500 5 1.500 8 0s4-1 6-.5"/></svg>Hũ quà <i>28</i></a></nav>
+  <p class="none" id="none" role="status" hidden></p>
+<div class="cat c-qua" id="qua">
+  <div class="cath"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2 0-5-.6-5-2.6C7 2.600 11 2.800 12 7c1-4.200 5-4.400 5-2.600C17 6.400 14 7 12 7z"/></svg></i><div><h2>Quà và hiệu ứng</h2><p>Quà tới là màn live có chuyện để xem.</p></div></div>
+  <div class="grid">
+    <button type="button" class="it2 big" data-i="qua-bay"><img src="assets/art/qua-bay.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Quà bay</b><small>Ảnh món quà bay vào giữa khung hình rồi nổ tung. Quà càng đắt, chạm càng mạnh.</small></button>
+    <button type="button" class="it2" data-i="hu-qua"><img src="assets/art/hu-qua.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Hũ quà</b><small>Quà rơi vào hũ và nằm lại trong đó. Có 28 mẫu hũ để chọn.</small></button>
+    <button type="button" class="it2" data-i="mua-qua"><img src="assets/art/mua-qua.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Mưa quà</b><small>Quà lớn thì ảnh món quà rơi đầy màn hình.</small></button>
+    <button type="button" class="it2" data-i="combo"><img src="assets/art/combo.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Thanh combo</b><small>Avatar, tên, món quà và số lần tặng hiện ở cạnh màn hình.</small></button>
+    <button type="button" class="it2" data-i="video-qua"><img src="assets/art/video-qua.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Video tặng quà</b><small>Quà nhỏ thì phát một video kèm lời cảm ơn.</small></button>
+    <button type="button" class="it2" data-i="keo-qua"><img src="assets/art/keo-qua.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Kèo quà</b><small>Tặng quà nào thì bạn làm gì. Tặng đúng là dòng kèo sáng lên.</small></button>
+    <button type="button" class="it2" data-i="muc-tieu"><img src="assets/art/muc-tieu.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Mục tiêu đếm quà</b><small>Thanh tiến độ chạy theo quà, đạt mục tiêu thì nổ pháo hoa.</small></button>
+    <button type="button" class="it2" data-i="top-qua"><img src="assets/art/top-qua.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Top fan</b><small>Bảng người tặng nhiều xu nhất trong phiên live.</small></button>
+    <button type="button" class="it2" data-i="ban-thu"><img src="assets/art/ban-thu.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Bắn quà thử</b><small>Bấm một món quà trong app, hiệu ứng chạy y như quà thật, không tốn xu.</small></button>
+  </div>
+</div>
+<div class="cat c-chao" id="chao">
+  <div class="cath"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.100L4 20l1-4.600A8 8 0 1 1 21 12z"/><path d="M12.500 15.500c-3-2-3.700-3.200-3.700-4.500a1.900 1.900 0 0 1 3.700-.7 1.900 1.900 0 0 1 3.700.7c0 1.300-.7 2.500-3.700 4.500z"/></svg></i><div><h2>Chào và tương tác</h2><p>Ai vào, ai follow, ai bình luận đều được gọi tên.</p></div></div>
+  <div class="grid">
+    <button type="button" class="it2 big" data-i="tym-doi"><img src="assets/art/tym-doi.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Tym đội lên cấp</b><small>Khung avatar và trái tim 3D, cấp càng cao càng rực rỡ.</small></button>
+    <button type="button" class="it2" data-i="chao"><img src="assets/art/chao.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Chào người vào live</b><small>Huy hiệu avatar và tên, kèm giọng đọc lời chào.</small></button>
+    <button type="button" class="it2" data-i="follow"><img src="assets/art/follow.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Cảm ơn follow</b><small>Avatar, tên, tiếng ting và lời cảm ơn mỗi khi có người follow.</small></button>
+    <button type="button" class="it2" data-i="doc-binh-luan"><img src="assets/art/doc-binh-luan.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Đọc bình luận</b><small>Đọc to tên và nội dung bình luận.</small></button>
+    <button type="button" class="it2" data-i="lenh-chat"><img src="assets/art/lenh-chat.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Lệnh chat</b><small>Người xem gõ lệnh, màn live bay đầy biểu tượng kèm tên họ.</small></button>
+    <button type="button" class="it2" data-i="binh-chon"><img src="assets/art/binh-chon.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Bình chọn</b><small>Bình luận số để chọn, mỗi người một phiếu.</small></button>
+    <button type="button" class="it2" data-i="diem-danh"><img src="assets/art/diem-danh.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Điểm danh</b><small>Gõ đúng từ khoá là tên hiện lên màn.</small></button>
+    <button type="button" class="it2" data-i="fan-may-man"><img src="assets/art/fan-may-man.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Fan may mắn</b><small>Người bình luận vào danh sách, bấm Quay để bốc thăm.</small></button>
+    <button type="button" class="it2" data-i="top-tim"><img src="assets/art/top-tim.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Top thả tim</b><small>Bảng người bấm tim nhiều nhất, cập nhật liên tục.</small></button>
+  </div>
+</div>
+<div class="cat c-game" id="tro-choi">
+  <div class="cath"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5.500c-.3 3-1 5.500-3 5.500-1.600 0-2.200-2.500-4-2.500H9C7.200 15.500 6.600 18 5 18c-2 0-2.700-2.500-3-5.500A5 5 0 0 1 7 7zM8 10v3M6.500 11.500h3M15.500 11h.01M17.500 13h.01"/></svg></i><div><h2>Trò chơi</h2><p>Bạn bật trò, app lo luật, lượt chơi và kết quả.</p></div></div>
+  <div class="grid">
+    <button type="button" class="it2 big" data-i="g-croc"><img src="assets/art/g-croc.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Cá sấu khám răng</b><small>Mỗi người bấm một chiếc răng. Trúng răng đau là cá sấu cắn.</small></button>
+    <button type="button" class="it2" data-i="g-boss"><img src="assets/art/g-boss.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Đánh boss</b><small>Cả phòng cùng đánh quái, hạ xong vinh danh top 3.</small></button>
+    <button type="button" class="it2 big" data-i="g-pirate"><img src="assets/art/g-pirate.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Hải tặc đâm kiếm</b><small>Cắm kiếm vào thùng, trúng lỗ bẫy là hải tặc bay lên.</small></button>
+    <button type="button" class="it2" data-i="g-wheel"><img src="assets/art/g-wheel.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Vòng quay</b><small>Mỗi món quà quay một lượt, dừng ô nào làm thử thách ô đó.</small></button>
+    <button type="button" class="it2" data-i="g-tug"><img src="assets/art/g-tug.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Kéo co</b><small>Bình luận 1 hoặc 2 để vào đội rồi kéo. Quà kéo mạnh hơn.</small></button>
+    <button type="button" class="it2" data-i="g-race"><img src="assets/art/g-race.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Đua thú</b><small>Bốn con thú, bốn làn. Cổ vũ bằng bình luận, tặng quà để chạy nhanh hơn.</small></button>
+    <button type="button" class="it2" data-i="g-jenga"><img src="assets/art/g-jenga.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Rút gỗ</b><small>Rút từng thanh khỏi tháp, ai làm đổ là thua.</small></button>
+    <button type="button" class="it2" data-i="g-balloon"><img src="assets/art/g-balloon.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Bơm bóng bay</b><small>Thay nhau bơm, trúng lần bóng nổ là thua.</small></button>
+    <button type="button" class="it2" data-i="g-fish"><img src="assets/art/g-fish.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Câu cá</b><small>Bình luận để quăng câu, quà lớn dễ ra cá hiếm.</small></button>
+    <button type="button" class="it2" data-i="g-guess"><img src="assets/art/g-guess.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Đoán số</b><small>Đoán số trong két sắt, màn hình báo lớn hay nhỏ hơn.</small></button>
+    <button type="button" class="it2" data-i="g-chain"><img src="assets/art/g-chain.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Nối từ</b><small>Nối từ hai tiếng, mỗi từ đúng thêm một toa tàu.</small></button>
+    <button type="button" class="it2" data-i="g-word"><img src="assets/art/g-word.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Đoán ô chữ</b><small>Bình luận chữ cái để lật ô, tặng quà để mở giúp một ô.</small></button>
+    <button type="button" class="it2" data-i="g-quiz"><img src="assets/art/g-quiz.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Đấu trí</b><small>Đố vui A, B, C, D. Hết game hiện bảng xếp hạng.</small></button>
+    <button type="button" class="it2" data-i="g-count"><img src="assets/art/g-count.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Đếm tiếp sức</b><small>Cả phòng đếm 1, 2, 3… Sai một số là về 0.</small></button>
+  </div>
+</div>
+<div class="cat c-hu" id="hu-qua">
+  <div class="cath"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3H7zM8 6c0 2-3 2.500-3 6v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6c0-3.500-3-4-3-6M5 13c3-1.500 5 1.500 8 0s4-1 6-.5"/></svg></i><div><h2>Hũ quà</h2><p>Mỗi mẫu hũ đều chuyển động trên màn live. Bấm để xem.</p></div></div>
+  <div class="hub">
+    <div class="big-j"><img id="jar" src="assets/hu/to/cavang.webp" alt="Hũ quà: Lâu đài cá vàng" width="640" height="640" loading="lazy"></div>
+    <div>
+      <p class="jname" id="jname" aria-live="polite">Lâu đài cá vàng</p>
+      <div class="pick" role="group" aria-label="Mẫu hũ">
+        <button type="button" data-h="daonhietdoi" aria-pressed="false" aria-label="Đảo nhiệt đới" title="Đảo nhiệt đới"><img src="assets/hu/daonhietdoi.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="cauvong" aria-pressed="false" aria-label="Cầu vồng dưới nước" title="Cầu vồng dưới nước"><img src="assets/hu/cauvong.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="saobien" aria-pressed="false" aria-label="Sao biển xanh" title="Sao biển xanh"><img src="assets/hu/saobien.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="cavang" aria-pressed="true" aria-label="Lâu đài cá vàng" title="Lâu đài cá vàng"><img src="assets/hu/cavang.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="suaxiem" aria-pressed="false" aria-label="Sứa và cá xiêm" title="Sứa và cá xiêm"><img src="assets/hu/suaxiem.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="sanho" aria-pressed="false" aria-label="San hô vỏ sò" title="San hô vỏ sò"><img src="assets/hu/sanho.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="noivang" aria-pressed="false" aria-label="Nồi vàng mèo may mắn" title="Nồi vàng mèo may mắn"><img src="assets/hu/noivang.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="tuiphuc" aria-pressed="false" aria-label="Túi phúc mèo con" title="Túi phúc mèo con"><img src="assets/hu/tuiphuc.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="nhaxanh" aria-pressed="false" aria-label="Nhà thỏ xanh" title="Nhà thỏ xanh"><img src="assets/hu/nhaxanh.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="nhacam" aria-pressed="false" aria-label="Nhà thỏ cam" title="Nhà thỏ cam"><img src="assets/hu/nhacam.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="meoxanh" aria-pressed="false" aria-label="Mèo xích đu xanh" title="Mèo xích đu xanh"><img src="assets/hu/meoxanh.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="meocam" aria-pressed="false" aria-label="Mèo xích đu cam" title="Mèo xích đu cam"><img src="assets/hu/meocam.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="namcotich" aria-pressed="false" aria-label="Nấm cổ tích" title="Nấm cổ tích"><img src="assets/hu/namcotich.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="meohong" aria-pressed="false" aria-label="Mèo nơ hồng" title="Mèo nơ hồng"><img src="assets/hu/meohong.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="thohong" aria-pressed="false" aria-label="Thỏ hồng may mắn" title="Thỏ hồng may mắn"><img src="assets/hu/thohong.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="hocon" aria-pressed="false" aria-label="Hổ con hoàng gia" title="Hổ con hoàng gia"><img src="assets/hu/hocon.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="gautruc" aria-pressed="false" aria-label="Gấu trúc đỏ" title="Gấu trúc đỏ"><img src="assets/hu/gautruc.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="caheo" aria-pressed="false" aria-label="Cá heo đại dương" title="Cá heo đại dương"><img src="assets/hu/caheo.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="ranxanh" aria-pressed="false" aria-label="Rắn ngọc hoàng gia" title="Rắn ngọc hoàng gia"><img src="assets/hu/ranxanh.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="cayhong" aria-pressed="false" aria-label="Cây hoa hồng" title="Cây hoa hồng"><img src="assets/hu/cayhong.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="caydo" aria-pressed="false" aria-label="Cây hoa đỏ" title="Cây hoa đỏ"><img src="assets/hu/caydo.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="caycam" aria-pressed="false" aria-label="Cây hoa cam" title="Cây hoa cam"><img src="assets/hu/caycam.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="cayngoc" aria-pressed="false" aria-label="Cây ngọc lục" title="Cây ngọc lục"><img src="assets/hu/cayngoc.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="cayxanh" aria-pressed="false" aria-label="Cây hoa xanh" title="Cây hoa xanh"><img src="assets/hu/cayxanh.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="caytim" aria-pressed="false" aria-label="Cây hoa tím" title="Cây hoa tím"><img src="assets/hu/caytim.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="cayden" aria-pressed="false" aria-label="Cây đêm huyền bí" title="Cây đêm huyền bí"><img src="assets/hu/cayden.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="laudai" aria-pressed="false" aria-label="Lâu đài đêm trăng" title="Lâu đài đêm trăng"><img src="assets/hu/laudai.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+        <button type="button" data-h="ngungon" aria-pressed="false" aria-label="Bé ngủ ngon" title="Bé ngủ ngon"><img src="assets/hu/ngungon.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
       </div>
     </div>
   </div>
+  <div class="swim"><p>Thả thêm cá vào hũ: 22 loài</p><div aria-hidden="true"><div><img src="assets/ca/goldfish.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/koi.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/betta.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/clown.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/guppy.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/angel.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/neon.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/discus.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/arowana.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/flower.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/parrot.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/barb.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/sword.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/tang.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/yellow.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/butterfly.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/idol.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/emperor.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/lion.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/mandarin.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/puffer.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/shark.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/goldfish.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/koi.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/betta.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/clown.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/guppy.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/angel.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/neon.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/discus.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/arowana.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/flower.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/parrot.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/barb.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/sword.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/tang.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/yellow.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/butterfly.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/idol.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/emperor.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/lion.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/mandarin.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/puffer.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/shark.webp" alt="" width="148" height="92" loading="lazy" decoding="async"></div></div></div>
+</div>
+</section>
+
+<section id="cai-dat" aria-labelledby="cd">
+  <h2 id="cd">Cài một lần, lần sau chỉ bấm START</h2>
+  <ol class="steps">
+    <li><h3>Cài NBTopLive</h3><p>Giải nén file cài, bấm đúp <code>CAI DAT.bat</code>. Biểu tượng hiện ngoài Desktop.</p></li>
+    <li><h3>Nhập license key</h3><p>Mở app, dán key bạn nhận được. Chỉ cần nhập một lần trên máy đó.</p></li>
+    <li><h3>Dán link overlay</h3><p>Trong TikTok LIVE Studio, chọn Thêm nguồn, Liên kết rồi dán <code>localhost:3000/overlay.html</code></p></li>
+    <li><h3>Nhập ID, bấm START</h3><p>Gõ ID TikTok của kênh rồi bấm START. Quà tới là hiệu ứng chạy.</p></li>
+  </ol>
+  <div class="get" id="tai-ve">
+    <div data-soon><h3>Bản cài sắp mở tải</h3><p>Nhắn cho NBTopLive để nhận license key và được báo ngay khi có bản cài. Cần máy tính Windows 64-bit.</p></div>
+    <div data-soon><a class="btn red" href="https://zalo.me/0334679170" target="_blank" rel="noopener">Nhận license key</a></div>
+    <div data-dl hidden><h3>Tải bản cài cho Windows 64-bit</h3><p>File .zip khoảng 250 MB. Hoặc mở PowerShell, dán dòng lệnh dưới đây: bộ cài tự tải, kiểm tra mã SHA256 rồi cài.</p></div>
+    <div data-dl hidden><a class="btn red" id="zip">Tải về</a></div>
+    <div class="cmd" data-dl hidden><code id="cmd"></code><button class="btn red sm" type="button" id="copy">Sao chép</button></div>
+  </div>
+</section>
+
+<section class="faq" id="hoi-dap" aria-labelledby="hd">
+  <h2 id="hd">Hỏi đáp</h2>
+  <div>
+    <details><summary>License key là gì, lấy ở đâu?</summary><p>Key là mã mở khoá app, do NBTopLive cấp. Nhắn qua Zalo hoặc Messenger để nhận, dán vào ô key khi mở app lần đầu là dùng được.</p></details>
+    <details><summary>Thêm overlay vào TikTok LIVE Studio thế nào?</summary><p>Chọn Thêm nguồn → Liên kết, dán <code>http://localhost:3000/overlay.html</code>, khung 1080×1920. Link có sẵn trong mục Kết nối của app để sao chép.</p></details>
+    <details><summary>Có cần đăng nhập tài khoản TikTok không?</summary><p>Không. App chỉ cần ID TikTok của kênh đang live để nhận quà, bình luận, lượt vào và tim.</p></details>
+    <details><summary>Muốn thử hiệu ứng mà không tốn xu?</summary><p>Mở mục Bắn quà thử và bấm một món quà. Overlay chạy y như quà thật.</p></details>
+    <details><summary>Dùng video, ảnh của riêng mình được không?</summary><p>Được. Video chào, video tym đội và ảnh đều lấy từ thư mục trên máy bạn.</p></details>
+    <details><summary>Windows báo “Windows protected your PC” thì làm sao?</summary><p>Bộ cài chưa có chữ ký số nên Windows có thể cảnh báo. Nếu bạn tải từ đúng trang này, bấm More info rồi Run anyway để cài tiếp.</p></details>
+    <details><summary>Cập nhật bản mới có mất cài đặt không?</summary><p>Không. Key, cài đặt, kèo quà và media của bạn được giữ nguyên.</p></details>
+  </div>
+</section>
+
+<section class="end" aria-labelledby="ec">
+  <h2 id="ec">Khán giả tới rồi, mở màn thôi.</h2>
+  <p>Nhắn một tin để nhận license key và được hướng dẫn cài đặt.</p>
+  <div class="cta"><a class="btn red" href="https://zalo.me/0334679170" target="_blank" rel="noopener">Nhận key qua Zalo</a><a class="btn line" href="https://m.me/nguyenbinhltv" target="_blank" rel="noopener">Nhắn Messenger</a></div>
+  <div class="crowd" aria-hidden="true"><img src="assets/be/girl.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/girl2.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/girl3.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/boy.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/boy2.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/bob.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/braid.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/nonla.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/cap.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/curly.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/specs.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/princess.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/santa.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/bunny.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/cat.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/dino.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/bear.webp" alt="" width="124" height="112" loading="lazy" decoding="async"></div>
 </section>
 </main>
-
-<a class="mdl" href="https://github.com/nguyenbinhit/nbtoplive/releases/latest/download/NBTopLive-CaiDat.zip" download><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Tải về NBTopLive</a>
-<footer class="foot">
-  <div class="wrap">
-    <div><img src="assets/logo.png" alt="NBTopLive" width="128" height="80"><div>Hiệu ứng TikTok Live cho TikTok LIVE Studio.</div></div>
-    <div><h4>Sản phẩm</h4><ul><li><a href="#kham-pha">Tính năng</a></li><li><a href="#cach-dung">Cách dùng</a></li><li><a href="#tai-ve">Tải về</a></li></ul></div>
-    <div><h4>Pháp lý</h4><ul><li><a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a></li><li><a href="dieu-khoan-su-dung.html">Điều khoản sử dụng</a></li></ul></div>
-    <div class="copy">© <span id="yr">2026</span> NBTopLive. Không liên kết với TikTok.</div>
-  </div>
-</footer>
+<footer class="foot"><div>
+  <img src="assets/logo.png" alt="NBTopLive" width="96" height="60" loading="lazy">
+  <nav aria-label="Chân trang"><a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a><a href="dieu-khoan-su-dung.html">Điều khoản sử dụng</a></nav>
+  <p>© <span id="yr">2026</span> NBTopLive. Không liên kết với TikTok.</p>
+</div></footer>
 </div>
+</div>
+<dialog id="dlg" aria-labelledby="dT">
+  <img id="dI" alt="" width="720" height="450">
+  <div class="dt"><div><h3 id="dT"></h3><p id="dP"></p></div><div class="dn"><button class="rb" type="button" id="dA" aria-label="Tính năng trước"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button class="rb" type="button" id="dB" aria-label="Tính năng sau"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
+  <button class="rb close" type="button" id="dX" aria-label="Đóng"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-// ---- Menu trên điện thoại ----
-const menu = document.getElementById('menu');
-const setNav = o => { document.body.classList.toggle('nav-open', o); menu.setAttribute('aria-expanded', o); };
-menu.onclick = () => setNav(!document.body.classList.contains('nav-open'));
-document.getElementById('scrim').onclick = () => setNav(false);
-document.querySelectorAll('.side a').forEach(a => a.addEventListener('click', () => setNav(false)));
-addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
-
-// ---- Dữ liệu tính năng (đúng với app) ----
-// img: [file, width%, left%, top%] cắt ảnh overlay 9:16 vào khung 4:3
-const I = {
-  quabay: ['qua-bay', '37% 16%', 3], hu: ['hu-qua', '78% 87%', 2.2], chao: ['chao', '50% 60%', 1.3],
-  casau: ['ca-sau', '45% 72%', 1.2], haitac: ['hai-tac', '30% 80%', 1.3], rutgo: ['rut-go', '30% 78%', 1.3],
-  keoco: ['keo-co', '50% 72%', 1.1], duathu: ['dua-thu', '25% 65%', 1.2], boss: ['boss', '50% 68%', 1.2], vong: ['vong-quay', '50% 72%', 1.1],
-  muctieu: ['f/muc-tieu', '50% 12%', 1.7], tymdoi: ['f/tym-doi', '50% 50%', 1], follow: ['f/follow', '50% 50%', 1], binhchon: ['f/binh-chon', '50% 50%', 1],
-  diemdanh: ['f/diem-danh', '50% 50%', 1], lucky: ['f/fan-may-man', '50% 50%', 1], noitu: ['f/noi-tu', '50% 50%', 1], doanso: ['f/doan-so', '50% 50%', 1],
-  ochu: ['f/o-chu', '50% 50%', 1], dautri: ['f/dau-tri', '50% 50%', 1], demtiep: ['f/dem-tiep', '50% 50%', 1], topqua: ['f/top-qua', '50% 50%', 1], toptim: ['f/top-tim', '50% 50%', 1],
-  bongbay: ['f/bong-bay', '50% 60%', 1.2], cauca: ['f/cau-ca', '45% 62%', 1.1],
-};
-const G = [
-  ['qua', 'Quà & hiệu ứng', '#fe2c55', '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M7.5 8a2.5 2.5 0 1 1 4.5-1.5A2.5 2.5 0 1 1 16.5 8"/>', [
-    ['Quà bay vào người','Ảnh món quà bay vào giữa khung hình, chạm bẹp rồi toé hạt. Quà càng đắt chạm càng mạnh.', 'quabay'],
-    ['Hũ quà','Ảnh món quà rơi vào bể tròn và nằm lại trong bể.', 'hu'],
-    ['Mưa quà','Quà lớn thì ảnh món quà rơi đầy màn hình.'],
-    ['Thanh combo','Avatar, tên, món quà và số lần tặng hiện ở cạnh trái màn hình.'],
-    ['Video tặng quà','Quà nhỏ thì phát một video kèm lời cảm ơn.'],
-    ['Kèo quà','Tặng quà nào thì bạn làm gì. Tặng đúng là dòng kèo sáng lên, hiện tên và đếm số lần.'],
-    ['Mục tiêu đếm quà','Thanh tiến độ cập nhật khi có quà. Đạt mục tiêu thì nổ pháo hoa.', 'muctieu'],
-    ['Bắn quà thử','Bấm một món quà, overlay chạy y như quà thật. Không tốn xu.', 'quabay'],
-  ]],
-  ['chao', 'Chào & tương tác', '#8b5cf6', '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>', [
-    ['Người vào live','Huy hiệu avatar và tên, video ở nửa dưới màn hình và đọc lời chào.', 'chao'],
-    ['Tym đội lên cấp','Hiệu ứng kèm video ngẫu nhiên. Gán được video riêng theo ID TikTok.', 'tymdoi'],
-    ['Follow chủ phòng','Dải hiệu ứng với avatar, tên, video, tiếng ting và lời cảm ơn.', 'follow'],
-    ['Đọc bình luận','Đọc to bình luận theo dạng "(tên) nói: (nội dung)".'],
-    ['Lệnh chat','Người xem gõ lệnh trong bình luận, màn live bay đầy biểu tượng kèm tên.'],
-    ['Bình chọn','Bình luận số để chọn, mỗi người 1 phiếu, kết quả hiện ngay.', 'binhchon'],
-    ['Điểm danh','Bình luận đúng từ khoá thì được điểm danh, tên hiện lên màn.', 'diemdanh'],
-    ['Fan may mắn','Người bình luận vào danh sách, bấm Quay để bốc thăm 1 người.', 'lucky'],
-  ]],
-  ['game', 'Mini game', '#25f4ee', '<path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><rect x="2" y="6" width="20" height="12" rx="4"/>', [
-    ['Cá sấu khám răng','Mỗi người bấm 1 chiếc răng. Trúng răng đau là cá sấu cắn.', 'casau'],
-    ['Đánh boss','Cả phòng cùng đánh quái, hạ boss thì vinh danh top 3.', 'boss'],
-    ['Vòng quay','Mỗi món quà quay 1 lượt, dừng ô nào nhận thử thách ô đó.', 'vong'],
-    ['Kéo co','Bình luận 1 hoặc 2 để vào đội rồi kéo, quà kéo mạnh hơn.', 'keoco'],
-    ['Hải tặc đâm kiếm','Cắm kiếm vào thùng, trúng lỗ bẫy là hải tặc bay lên.', 'haitac'],
-    ['Rút gỗ','Rút từng thanh khỏi tháp 3D, làm tháp đổ là thua.', 'rutgo'],
-    ['Đua thú','Bốn con thú bốn làn, cổ vũ bằng bình luận, quà làm chạy nhanh hơn.', 'duathu'],
-    ['Bơm bóng bay','Thay nhau bơm, ai bơm trúng lần bóng nổ là thua.', 'bongbay'],
-    ['Câu cá','Bình luận để quăng câu, quà lớn dễ ra cá hiếm.', 'cauca'],
-    ['Nối từ','Nối từ 2 tiếng, mỗi từ đúng thêm một toa tàu.', 'noitu'],
-    ['Đoán số','Đoán số bí mật trong két sắt, màn hình báo lớn hay nhỏ hơn.', 'doanso'],
-    ['Đếm tiếp sức','Cả phòng đếm 1, 2, 3… sai hoặc đếm liền là về 0.', 'demtiep'],
-    ['Đoán ô chữ','Bình luận chữ cái để lật ô, tặng quà để mở giúp 1 ô.', 'ochu'],
-    ['Đấu Trí Live','Đố vui A, B, C, D bằng bình luận, hết game hiện bảng xếp hạng.', 'dautri'],
-  ]],
-  ['bxh', 'Bảng xếp hạng', '#ffb020', '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>', [
-    ['Top fan tặng quà','Top người tặng nhiều xu nhất trong phiên live.', 'topqua'],
-    ['Top thả tim','Top người bấm tim nhiều nhất, cập nhật khoảng mỗi giây.', 'toptim'],
-  ]],
-];
-const esc = s => s.replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
-const svg = p => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
-const chips = document.getElementById('chips'), shelves = document.getElementById('shelves');
-let sel = 'all';
-const chip = (g, name, n, c) => '<button type="button" data-g="' + g + '" style="--cc:' + c + '" aria-pressed="' + (g === sel) + '"><i></i>' + esc(name) + ' <small>' + n + '</small></button>';
-chips.innerHTML = chip('all', 'Tất cả', G.reduce((a, g) => a + g[4].length, 0), '#fe2c55') + G.map(g => chip(g[0], g[1], g[4].length, g[2])).join('');
-shelves.innerHTML = G.map(([id, name, c, ic, list]) =>
-  '<div class="shelf" data-g="' + id + '" style="--cc:' + c + '" id="g-' + id + '"><div class="hd"><h3><i>' + svg(ic).replace('<svg', '<svg width="18" height="18"') + '</i>' + esc(name) + '</h3>' +
-  '<button type="button" class="more" aria-expanded="false">Xem tất cả (' + list.length + ')</button></div><div class="track">' +
-  list.map(([t, d, im], j) => {
-    const ph = im ? '<div class="bg"></div><img src="assets/demo/' + I[im][0] + '.webp" alt="' + esc(t) + '" loading="lazy" style="--p:' + I[im][1] + ';--z:' + I[im][2] + '">'
-                  : '<span class="ico">' + svg(ic) + '</span>';
-    return '<article class="card" data-s="' + esc((t + ' ' + d + ' ' + name).toLowerCase()) + '">' + (im ? '<span class="tg">Ảnh thật</span>' : '') + '<div class="ph">' + ph + '</div><div class="tx"><h4>' + esc(t) + '</h4><p>' + esc(d) + '</p></div></article>';
-  }).join('') + '</div></div>').join('');
-
-const q = document.getElementById('q'), empty = document.getElementById('empty');
-function apply() {
-  const s = q.value.trim().toLowerCase();
-  let any = false;
-  shelves.querySelectorAll('.shelf').forEach(sh => {
-    let n = 0;
-    sh.querySelectorAll('.card').forEach(c => { const ok = !s || c.dataset.s.includes(s); c.hidden = !ok; if (ok) n++; });
-    sh.hidden = (sel !== 'all' && sh.dataset.g !== sel) || n === 0;
-    if (s) sh.classList.add('open');
-    if (!sh.hidden) any = true;
-  });
-  empty.hidden = any;
-}
-function pick(g) { sel = g; chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === g));
-  shelves.querySelectorAll('.shelf').forEach(sh => sh.classList.toggle('open', g !== 'all')); apply(); }
-chips.onclick = e => { const b = e.target.closest('button'); if (b) pick(b.dataset.g); };
-shelves.onclick = e => { const b = e.target.closest('.more'); if (!b) return; const sh = b.closest('.shelf'), o = !sh.classList.contains('open');
-  sh.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.textContent = o ? 'Thu gọn' : 'Xem tất cả (' + sh.querySelectorAll('.card').length + ')'; };
-q.addEventListener('input', apply);
-q.addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('kham-pha').scrollIntoView({ behavior: 'smooth' }); });
-document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', () => pick(a.dataset.go)));
-
-// ---- Đánh dấu mục đang xem ----
-const navs = [...document.querySelectorAll('.side a.nv[href^="#"]:not([data-go])')];
-const mark = h => navs.forEach(a => a.classList.toggle('on', a.getAttribute('href') === h));
-const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(e.target.classList.contains('hero') ? '#top' : '#' + e.target.id); }), { rootMargin: '-45% 0px -50% 0px' });
-[document.querySelector('.hero'), ...['kham-pha', 'cach-dung', 'hoi-dap'].map(id => document.getElementById(id))].forEach(el => spy.observe(el));
-
-const toast = m => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 1800); };
-document.getElementById('copy').onclick = async () => {
-  try { await navigator.clipboard.writeText(document.getElementById('cmd').textContent); toast('Đã sao chép dòng lệnh'); }
-  catch { toast('Bôi đen dòng lệnh rồi nhấn Ctrl+C'); }
-};
-</script>
 <script src="assets/site.js"></script>
-<script>(function(){var m=document.querySelector('.mdl'),b=document.querySelector('.hl .btn.pri');if(!m||!b||!('IntersectionObserver' in window))return;m.classList.add('off');new IntersectionObserver(function(e){m.classList.toggle('off',e[0].isIntersecting)}).observe(b);})();
-</script>
+<script src="assets/home.js"></script>
+<script type="module" src="assets/stage.js"></script>
 </body>
 </html>
