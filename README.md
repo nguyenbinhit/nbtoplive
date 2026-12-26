@@ -1,23 +1,17 @@
-# Trang web NBTopLive
+# Trang giới thiệu NBTopLive
 
-Trang tĩnh (HTML, CSS, JS), không cần bước build để đăng: đưa cả thư mục lên bất kỳ nơi chứa web tĩnh nào.
+Trang tĩnh, sửa thẳng HTML và CSS rồi đẩy lên `main`. Xem thử:
 
-Xem thử trên máy, rồi mở http://localhost:4173
+```powershell
+py -3 -m http.server 4173 --bind 127.0.0.1
+```
 
-    py -3 -m http.server 4173 --bind 127.0.0.1
-
-## Khi phát hành bản cài
-
-Mở `assets/home.js`, đổi `DOWNLOAD_OPEN = false` thành `true`. Nút tải và dòng lệnh cài sẽ hiện, trỏ tới bản phát hành mới nhất trên GitHub.
-
-## Sửa gì ở đâu
-
-- Nội dung: `index.html`. Màu, chữ dùng chung: `assets/site.css`. Bố cục trang chủ: `assets/home.css`.
-- Zalo, Messenger, email: đầu file `assets/site.js` và các link trong `index.html`.
-- Sân khấu 3D: `src/stage.js` và `src/gifts.js`. Sửa xong phải đóng gói lại ra `assets/stage.js` (three.js r160):
+- `index.html`, `assets/home.css`, `assets/home.js`: trang chủ. `assets/site.css`, `assets/site.js`: phần dùng chung với hai trang pháp lý.
+- **Mở nút tải:** khi bản cài đã có trên GitHub Releases, đổi `DOWNLOAD_OPEN` thành `true` ở đầu `assets/home.js`.
+- `assets/quay/`: cảnh quay thẳng từ overlay của app (tên người xem là mẫu), mỗi cảnh một `.mp4` (H.264, không tiếng) và một `.webp` cùng tên làm ảnh tĩnh. Cảnh dọc 720×1280, trò chơi 720×720. Thêm một thẻ mới: đặt hai file vào đây rồi chép một dòng `<button class="it" data-c="tên">`; `--y` là vị trí cắt theo chiều dọc.
+- `assets/app/`: ảnh chụp cửa sổ app.
+- `src/stage.js` + `src/gifts.js`: điện thoại 3D ở đầu trang (three.js), phát chính thẻ `<video id="live">`. Sửa xong thì đóng gói lại, không sửa trực tiếp `assets/stage.js`:
 
       npx esbuild src/stage.js --bundle --minify --format=esm --target=es2020 --legal-comments=none --alias:three=<đường dẫn three.module.js> --outfile=assets/stage.js
 
-- Ảnh minh hoạ trong `assets/art/`: `tools/art.js` vẽ, chạy `node tools/art.mjs <esbuild> <three.module.js> <thư mục public của app>`.
-
-`assets/stage.js` có chứa three.js (giấy phép MIT, © 2010-2023 three.js authors). Phông Archivo theo giấy phép SIL OFL 1.1.
+`assets/stage.js` có chứa three.js (giấy phép MIT, © 2010-2023 three.js authors). Phông Lalezar và Be Vietnam Pro theo giấy phép SIL OFL 1.1.

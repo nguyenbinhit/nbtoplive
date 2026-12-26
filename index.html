@@ -3,130 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NBTopLive · Hiệu ứng 3D và mini game cho TikTok Live</title>
-<meta name="description" content="Quà bay, hũ quà 3D, lời chào và 14 mini game người xem chơi bằng bình luận. Dán một link vào TikTok LIVE Studio là chạy.">
-<meta name="theme-color" content="#19161e">
-<meta property="og:title" content="NBTopLive · Hiệu ứng 3D và mini game cho TikTok Live">
-<meta property="og:description" content="Người xem tặng quà, màn live nổ tung.">
+<title>NBTopLive: hiệu ứng quà và mini game cho TikTok Live</title>
+<meta name="description" content="App Windows cho người live TikTok: quà bay, hũ quà, lời chào và 14 mini game người xem chơi bằng bình luận. Dán một link vào TikTok LIVE Studio là chạy.">
+<meta name="theme-color" content="#17131f">
+<meta property="og:title" content="NBTopLive: hiệu ứng quà và mini game cho TikTok Live">
+<meta property="og:description" content="Có người tặng quà là màn live nổ tung.">
 <link rel="icon" type="image/png" href="assets/icon.png">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-vi.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/lalezar-400-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/lalezar-400-vi.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/quay/qua.webp">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/home.css">
-<script>document.documentElement.classList.add('js')</script>
 </head>
-<body id="top">
-<a class="skip" href="#kham-pha">Tới phần tính năng</a>
+<body>
+<a class="skip" href="#kham-pha">Bỏ qua phần đầu</a>
 <div class="app">
 <header class="top"><div>
-  <a class="logo" href="#top" aria-label="NBTopLive, trang chủ"><img src="assets/logo.png" alt="" width="74" height="46"></a>
-  <nav aria-label="Mục chính"><a href="#qua">Quà</a><a href="#chao">Chào và tương tác</a><a href="#tro-choi">Trò chơi</a><a href="#hu-qua">Hũ quà</a><a href="#cai-dat">Cài đặt</a><a href="#hoi-dap">Hỏi đáp</a></nav>
-  <a class="btn red sm" href="https://zalo.me/0334679170" target="_blank" rel="noopener">Nhận license key</a>
+  <a class="logo" href="#" aria-label="NBTopLive, đầu trang"><img src="assets/logo.png" alt="" width="84" height="52"></a>
+  <a class="btn yel sm" href="#tai-ve" data-get>Tải về</a>
 </div></header>
 <aside class="side" aria-label="Điều hướng">
-  <a class="logo" href="#top" aria-label="NBTopLive, đầu trang"><img src="assets/logo.png" alt="" width="118" height="74"></a>
-  <nav class="tiles" aria-label="Nhóm tính năng">
-    <a class="c-qua" href="#qua"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2 0-5-.6-5-2.6C7 2.600 11 2.800 12 7c1-4.200 5-4.400 5-2.600C17 6.400 14 7 12 7z"/></svg>Quà và hiệu ứng</a>
-    <a class="c-chao" href="#chao"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.100L4 20l1-4.600A8 8 0 1 1 21 12z"/><path d="M12.500 15.500c-3-2-3.700-3.200-3.700-4.500a1.900 1.900 0 0 1 3.700-.7 1.900 1.900 0 0 1 3.700.7c0 1.300-.7 2.500-3.700 4.500z"/></svg>Chào và tương tác</a>
-    <a class="c-game" href="#tro-choi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5.500c-.3 3-1 5.500-3 5.500-1.600 0-2.200-2.500-4-2.500H9C7.200 15.500 6.600 18 5 18c-2 0-2.700-2.500-3-5.500A5 5 0 0 1 7 7zM8 10v3M6.500 11.500h3M15.500 11h.01M17.500 13h.01"/></svg>Trò chơi</a>
-    <a class="c-hu" href="#hu-qua"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3H7zM8 6c0 2-3 2.500-3 6v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6c0-3.500-3-4-3-6M5 13c3-1.500 5 1.500 8 0s4-1 6-.5"/></svg>Hũ quà</a>
-  </nav>
-  <nav class="links" aria-label="Hướng dẫn"><a href="#cai-dat"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></svg>Cài đặt</a><a href="#hoi-dap"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.8.400-1 .9-1 1.700M12 17h.01"/></svg>Hỏi đáp</a></nav>
-  <div class="key"><b>Mở khoá mọi hiệu ứng cho kênh của bạn</b><a class="btn red sm" href="https://zalo.me/0334679170" target="_blank" rel="noopener">Nhận license key</a></div>
+  <a class="logo" href="#" aria-label="NBTopLive, đầu trang"><img src="assets/logo.png" alt="" width="118" height="74"></a>
+  <label class="find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" data-find placeholder="Tìm tính năng" aria-label="Tìm tính năng, trò chơi" autocomplete="off"></label>
+  <nav class="tiles" aria-label="Nhóm tính năng"><a class="c-qua" href="#qua"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2 0-5-.6-5-2.6C7 2.600 11 2.800 12 7c1-4.200 5-4.400 5-2.600C17 6.400 14 7 12 7z"/></svg>Quà và hiệu ứng</a><a class="c-chao" href="#chao"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.100L4 20l1-4.600A8 8 0 1 1 21 12z"/><path d="M12.500 15.500c-3-2-3.700-3.200-3.700-4.500a1.900 1.900 0 0 1 3.700-.7 1.900 1.900 0 0 1 3.700.7c0 1.300-.7 2.500-3.700 4.500z"/></svg>Chào và tương tác</a><a class="c-game" href="#tro-choi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5.500c-.3 3-1 5.500-3 5.500-1.600 0-2.200-2.500-4-2.500H9C7.200 15.500 6.600 18 5 18c-2 0-2.700-2.500-3-5.500A5 5 0 0 1 7 7zM8 10v3M6.500 11.500h3M15.500 11h.01M17.500 13h.01"/></svg>Trò chơi</a><a class="c-hu" href="#hu-qua"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3H7zM8 6c0 2-3 2.500-3 6v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6c0-3.500-3-4-3-6M5 13c3-1.500 5 1.500 8 0s4-1 6-.5"/></svg>Hũ quà</a></nav>
+  <nav class="links" aria-label="Hướng dẫn"><a href="#cai-dat"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></svg>Cách cài</a><a href="#hoi-dap"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.8.400-1 .9-1 1.700M12 17h.01"/></svg>Hỏi đáp</a></nav>
+  <div class="key"><b>Đưa các hiệu ứng này lên live</b><a class="btn yel" href="#tai-ve" data-get><svg class="dl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5.5-5L12 15.500 17.500 10M4 21h16"/></svg>Tải về</a><a class="btn soft" href="https://zalo.me/0334679170" target="_blank" rel="noopener">Nhận license key</a></div>
 </aside>
-<div>
 <main>
 <section class="hero" aria-label="Giới thiệu">
   <canvas id="stage" aria-hidden="true"></canvas>
-  <div class="hin">
-    <div class="hl">
-      <h1>Người xem tặng quà, màn live nổ tung.</h1>
-      <p>Hiệu ứng quà 3D, lời chào và 14 mini game người xem chơi bằng bình luận. Dán một link vào TikTok LIVE Studio là chạy.</p>
-      <div class="cta"><a class="btn red" href="https://zalo.me/0334679170" target="_blank" rel="noopener">Nhận license key</a><a class="btn line" href="#kham-pha">Xem tính năng</a></div>
-    </div>
-    <div id="spot"><video id="live" src="assets/demo/live-demo.webm" poster="assets/demo/live-demo.jpg" width="382" height="820" muted loop playsinline preload="auto" aria-label="Quay màn hình một buổi live thật đang dùng NBTopLive"></video></div>
-    <div class="try">
-      <b id="tryL">Tặng thử một món</b>
-      <div class="gifts" role="group" aria-labelledby="tryL">
-        <button type="button" data-gift="tim"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="" width="58" height="58">Trái tim</button>
-        <button type="button" data-gift="banh"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="" width="58" height="58">Donut</button>
-        <button type="button" data-gift="vuong"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="" width="58" height="58">Vương miện</button>
-        <button type="button" data-gift="kim"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="" width="58" height="58">Kim cương</button>
-        <button type="button" data-gift="hop"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="" width="58" height="58">Hộp quà</button>
-      </div>
-      <output id="count" aria-live="polite">Chưa tặng món nào, chưa tốn xu nào.</output>
-    </div>
+  <div class="say">
+    <h1>Có người tặng quà là màn live nổ tung</h1>
+    <p>Quà, follow, bình luận vừa tới là hiệu ứng 3D chạy ngay trên TikTok Live của bạn. App cho Windows, dán một đường link là xong.</p>
+    <a class="btn yel huge" href="#tai-ve" data-get><svg class="dl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5.5-5L12 15.500 17.500 10M4 21h16"/></svg>Tải về cho Windows</a>
+    <p class="fine">Cần license key để mở app. <a href="https://zalo.me/0334679170" target="_blank" rel="noopener">Nhận key qua Zalo</a></p>
   </div>
+  <div class="try" role="group" aria-label="Bấm thử một việc người xem làm">
+    <button type="button" data-v="qua" data-k="hop" aria-pressed="true">Tặng quà</button>
+    <button type="button" data-v="tym" data-k="vuong" aria-pressed="false">Lên cấp tym đội</button>
+    <button type="button" data-v="lenh" data-k="tim" aria-pressed="false">Bình luận !tim</button>
+    <button type="button" data-v="follow" data-k="kim" aria-pressed="false">Follow</button>
+  </div>
+  <div id="spot"><video id="live" src="assets/quay/qua.mp4" poster="assets/quay/qua.webp" width="720" height="1280" muted loop playsinline aria-label="Màn hình app khi có người tặng quà"></video></div>
+  <p class="src">Hình trong máy quay thẳng từ app, tên người xem là mẫu</p>
 </section>
 
 <section aria-labelledby="nb">
   <h2 id="nb">Nổi bật</h2>
   <div class="bento">
-    <a class="pic" href="#hu-qua"><img src="assets/art/to-hu.webp" alt="" width="1100" height="760" loading="lazy" decoding="async"><span><b>Hũ quà 3D</b>Quà rơi vào hũ, nằm lại cả buổi</span></a>
-    <a class="pic" href="#tro-choi"><img src="assets/art/to-game.webp" alt="" width="1100" height="760" loading="lazy" decoding="async"><span><b>14 mini game</b>Cả phòng chơi bằng bình luận</span></a>
-    <a class="pic" href="#chao"><img src="assets/art/to-tym.webp" alt="" width="1100" height="760" loading="lazy" decoding="async"><span><b>Tym đội lên cấp</b>Tên và avatar thật của fan</span></a>
-    <a class="pic" href="#chao"><img src="assets/art/to-chao.webp" alt="" width="1100" height="760" loading="lazy" decoding="async"><span><b>Chào khán giả</b>Gọi tên từng người vào live</span></a>
+    <a class="pic auto" href="#hu-qua" data-c="hu" style="--y:81%"><span class="ph"><img src="assets/quay/hu.webp" alt="" decoding="async"></span><span class="cap"><b>Hũ quà</b>Quà rơi vào hũ, nằm lại cả buổi</span></a>
+    <a class="pic auto" href="#tro-choi" data-c="boss" style="--y:50%"><span class="ph"><img src="assets/quay/boss.webp" alt="" decoding="async"></span><span class="cap"><b>14 trò chơi</b>Cả phòng chơi bằng bình luận</span></a>
+    <a class="pic auto" href="#chao" data-c="tym" style="--y:22%"><span class="ph"><img src="assets/quay/tym.webp" alt="" decoding="async"></span><span class="cap"><b>Tym đội</b>Fan lên cấp, cả phòng thấy</span></a>
+    <a class="pic auto" href="#chao" data-c="lenh" style="--y:76%"><span class="ph"><img src="assets/quay/lenh.webp" alt="" decoding="async"></span><span class="cap"><b>Lệnh chat</b>Gõ !tim, tim bay kín màn</span></a>
   </div>
 </section>
 
 <section id="kham-pha" aria-labelledby="kp">
-  <div class="exh"><h2 id="kp">Khám phá</h2><label class="find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="find" placeholder="Tìm tính năng, trò chơi" aria-label="Tìm tính năng, trò chơi" autocomplete="off"></label></div>
-  <nav class="chips" aria-label="Nhảy tới nhóm"><a class="c-qua" href="#qua"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2 0-5-.6-5-2.6C7 2.600 11 2.800 12 7c1-4.200 5-4.400 5-2.600C17 6.400 14 7 12 7z"/></svg>Quà và hiệu ứng <i>9</i></a><a class="c-chao" href="#chao"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.100L4 20l1-4.600A8 8 0 1 1 21 12z"/><path d="M12.500 15.500c-3-2-3.700-3.200-3.700-4.500a1.900 1.900 0 0 1 3.700-.7 1.900 1.900 0 0 1 3.700.7c0 1.300-.7 2.500-3.700 4.500z"/></svg>Chào và tương tác <i>9</i></a><a class="c-game" href="#tro-choi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5.500c-.3 3-1 5.500-3 5.500-1.600 0-2.200-2.500-4-2.500H9C7.200 15.500 6.600 18 5 18c-2 0-2.700-2.500-3-5.500A5 5 0 0 1 7 7zM8 10v3M6.500 11.500h3M15.500 11h.01M17.500 13h.01"/></svg>Trò chơi <i>14</i></a><a class="c-hu" href="#hu-qua"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3H7zM8 6c0 2-3 2.500-3 6v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6c0-3.500-3-4-3-6M5 13c3-1.500 5 1.500 8 0s4-1 6-.5"/></svg>Hũ quà <i>28</i></a></nav>
+  <div class="exh"><h2 id="kp">Khám phá</h2><label class="find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" data-find placeholder="Tìm tính năng, trò chơi" aria-label="Tìm tính năng, trò chơi" autocomplete="off"></label></div>
+  <nav class="chips" aria-label="Nhảy tới nhóm"><a class="c-qua" href="#qua"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2 0-5-.6-5-2.6C7 2.600 11 2.800 12 7c1-4.200 5-4.400 5-2.600C17 6.400 14 7 12 7z"/></svg>Quà và hiệu ứng <i>4</i></a><a class="c-chao" href="#chao"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.100L4 20l1-4.600A8 8 0 1 1 21 12z"/><path d="M12.500 15.500c-3-2-3.700-3.200-3.700-4.500a1.900 1.900 0 0 1 3.700-.7 1.900 1.900 0 0 1 3.700.7c0 1.300-.7 2.500-3.700 4.500z"/></svg>Chào và tương tác <i>6</i></a><a class="c-game" href="#tro-choi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5.500c-.3 3-1 5.500-3 5.500-1.600 0-2.200-2.500-4-2.500H9C7.200 15.500 6.600 18 5 18c-2 0-2.700-2.500-3-5.500A5 5 0 0 1 7 7zM8 10v3M6.500 11.500h3M15.500 11h.01M17.500 13h.01"/></svg>Trò chơi <i>14</i></a><a class="c-hu" href="#hu-qua"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3H7zM8 6c0 2-3 2.500-3 6v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6c0-3.500-3-4-3-6M5 13c3-1.500 5 1.500 8 0s4-1 6-.5"/></svg>Hũ quà <i>28</i></a></nav>
   <p class="none" id="none" role="status" hidden></p>
 <div class="cat c-qua" id="qua">
-  <div class="cath"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2 0-5-.6-5-2.6C7 2.600 11 2.800 12 7c1-4.200 5-4.400 5-2.600C17 6.400 14 7 12 7z"/></svg></i><div><h2>Quà và hiệu ứng</h2><p>Quà tới là màn live có chuyện để xem.</p></div></div>
+  <div class="cath"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2 0-5-.6-5-2.6C7 2.600 11 2.800 12 7c1-4.200 5-4.400 5-2.600C17 6.400 14 7 12 7z"/></svg></i><h2>Quà và hiệu ứng</h2><p>Quà tới là màn live có chuyện để xem.</p></div>
   <div class="grid">
-    <button type="button" class="it2 big" data-i="qua-bay"><img src="assets/art/qua-bay.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Quà bay</b><small>Ảnh món quà bay vào giữa khung hình rồi nổ tung. Quà càng đắt, chạm càng mạnh.</small></button>
-    <button type="button" class="it2" data-i="hu-qua"><img src="assets/art/hu-qua.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Hũ quà</b><small>Quà rơi vào hũ và nằm lại trong đó. Có 28 mẫu hũ để chọn.</small></button>
-    <button type="button" class="it2" data-i="mua-qua"><img src="assets/art/mua-qua.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Mưa quà</b><small>Quà lớn thì ảnh món quà rơi đầy màn hình.</small></button>
-    <button type="button" class="it2" data-i="combo"><img src="assets/art/combo.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Thanh combo</b><small>Avatar, tên, món quà và số lần tặng hiện ở cạnh màn hình.</small></button>
-    <button type="button" class="it2" data-i="video-qua"><img src="assets/art/video-qua.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Video tặng quà</b><small>Quà nhỏ thì phát một video kèm lời cảm ơn.</small></button>
-    <button type="button" class="it2" data-i="keo-qua"><img src="assets/art/keo-qua.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Kèo quà</b><small>Tặng quà nào thì bạn làm gì. Tặng đúng là dòng kèo sáng lên.</small></button>
-    <button type="button" class="it2" data-i="muc-tieu"><img src="assets/art/muc-tieu.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Mục tiêu đếm quà</b><small>Thanh tiến độ chạy theo quà, đạt mục tiêu thì nổ pháo hoa.</small></button>
-    <button type="button" class="it2" data-i="top-qua"><img src="assets/art/top-qua.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Top fan</b><small>Bảng người tặng nhiều xu nhất trong phiên live.</small></button>
-    <button type="button" class="it2" data-i="ban-thu"><img src="assets/art/ban-thu.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Bắn quà thử</b><small>Bấm một món quà trong app, hiệu ứng chạy y như quà thật, không tốn xu.</small></button>
+    <button type="button" class="it" data-c="qua" style="--y:72%"><span class="ph"><img src="assets/quay/qua.webp" alt="" loading="lazy" decoding="async"></span><b>Quà bay</b><small>Ảnh món quà bay vào giữa màn hình rồi nổ tung, kèm tên và số lần tặng.</small></button>
+    <button type="button" class="it" data-c="hu" style="--y:81%"><span class="ph"><img src="assets/quay/hu.webp" alt="" loading="lazy" decoding="async"></span><b>Hũ quà</b><small>Quà rơi vào hũ và nằm lại cả buổi. Các bé chạy ra nhặt quà.</small></button>
+    <button type="button" class="it" data-c="keo" style="--y:27%"><span class="ph"><img src="assets/quay/keo.webp" alt="" loading="lazy" decoding="async"></span><b>Kèo quà</b><small>Tặng quà nào thì bạn làm gì. Tặng đúng là dòng kèo sáng lên.</small></button>
+    <button type="button" class="it" data-c="topfan" style="--y:70%"><span class="ph"><img src="assets/quay/topfan.webp" alt="" loading="lazy" decoding="async"></span><b>Mục tiêu và Top fan</b><small>Thanh mục tiêu chạy theo quà, bảng xếp hạng người tặng cập nhật ngay.</small></button>
   </div>
 </div>
 <div class="cat c-chao" id="chao">
-  <div class="cath"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.100L4 20l1-4.600A8 8 0 1 1 21 12z"/><path d="M12.500 15.500c-3-2-3.700-3.200-3.700-4.500a1.900 1.900 0 0 1 3.700-.7 1.900 1.900 0 0 1 3.700.7c0 1.300-.7 2.500-3.700 4.500z"/></svg></i><div><h2>Chào và tương tác</h2><p>Ai vào, ai follow, ai bình luận đều được gọi tên.</p></div></div>
+  <div class="cath"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.100L4 20l1-4.600A8 8 0 1 1 21 12z"/><path d="M12.500 15.500c-3-2-3.700-3.200-3.700-4.500a1.900 1.900 0 0 1 3.700-.7 1.900 1.900 0 0 1 3.700.7c0 1.300-.7 2.500-3.700 4.500z"/></svg></i><h2>Chào và tương tác</h2><p>Ai vào, ai follow, ai bình luận đều được gọi tên.</p></div>
   <div class="grid">
-    <button type="button" class="it2 big" data-i="tym-doi"><img src="assets/art/tym-doi.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Tym đội lên cấp</b><small>Khung avatar và trái tim 3D, cấp càng cao càng rực rỡ.</small></button>
-    <button type="button" class="it2" data-i="chao"><img src="assets/art/chao.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Chào người vào live</b><small>Huy hiệu avatar và tên, kèm giọng đọc lời chào.</small></button>
-    <button type="button" class="it2" data-i="follow"><img src="assets/art/follow.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Cảm ơn follow</b><small>Avatar, tên, tiếng ting và lời cảm ơn mỗi khi có người follow.</small></button>
-    <button type="button" class="it2" data-i="doc-binh-luan"><img src="assets/art/doc-binh-luan.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Đọc bình luận</b><small>Đọc to tên và nội dung bình luận.</small></button>
-    <button type="button" class="it2" data-i="lenh-chat"><img src="assets/art/lenh-chat.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Lệnh chat</b><small>Người xem gõ lệnh, màn live bay đầy biểu tượng kèm tên họ.</small></button>
-    <button type="button" class="it2" data-i="binh-chon"><img src="assets/art/binh-chon.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Bình chọn</b><small>Bình luận số để chọn, mỗi người một phiếu.</small></button>
-    <button type="button" class="it2" data-i="diem-danh"><img src="assets/art/diem-danh.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Điểm danh</b><small>Gõ đúng từ khoá là tên hiện lên màn.</small></button>
-    <button type="button" class="it2" data-i="fan-may-man"><img src="assets/art/fan-may-man.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Fan may mắn</b><small>Người bình luận vào danh sách, bấm Quay để bốc thăm.</small></button>
-    <button type="button" class="it2" data-i="top-tim"><img src="assets/art/top-tim.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Top thả tim</b><small>Bảng người bấm tim nhiều nhất, cập nhật liên tục.</small></button>
+    <button type="button" class="it" data-c="tym" style="--y:22%"><span class="ph"><img src="assets/quay/tym.webp" alt="" loading="lazy" decoding="async"></span><b>Tym đội lên cấp</b><small>Avatar và tên thật của fan hiện giữa màn, cấp càng cao càng rực rỡ.</small></button>
+    <button type="button" class="it" data-c="follow" style="--y:54%"><span class="ph"><img src="assets/quay/follow.webp" alt="" loading="lazy" decoding="async"></span><b>Cảm ơn follow</b><small>Hiện avatar và tên, đọc lời cảm ơn mỗi khi có người follow.</small></button>
+    <button type="button" class="it" data-c="lenh" style="--y:76%"><span class="ph"><img src="assets/quay/lenh.webp" alt="" loading="lazy" decoding="async"></span><b>Lệnh chat</b><small>Người xem gõ !tim, !hoa, !lua là hình bay đầy màn kèm tên họ.</small></button>
+    <button type="button" class="it" data-c="binhchon" style="--y:44%"><span class="ph"><img src="assets/quay/binhchon.webp" alt="" loading="lazy" decoding="async"></span><b>Bình chọn</b><small>Bình luận số để chọn. Mỗi người một phiếu, cột cao lên theo thời gian thật.</small></button>
+    <button type="button" class="it" data-c="diemdanh" style="--y:49%"><span class="ph"><img src="assets/quay/diemdanh.webp" alt="" loading="lazy" decoding="async"></span><b>Điểm danh</b><small>Gõ đúng từ khoá là tên hiện lên bảng.</small></button>
+    <button type="button" class="it" data-c="mayman" style="--y:40%"><span class="ph"><img src="assets/quay/mayman.webp" alt="" loading="lazy" decoding="async"></span><b>Fan may mắn</b><small>Người bình luận vào lồng cầu, bấm Quay để bốc thăm.</small></button>
   </div>
 </div>
 <div class="cat c-game" id="tro-choi">
-  <div class="cath"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5.500c-.3 3-1 5.500-3 5.500-1.600 0-2.200-2.500-4-2.500H9C7.200 15.500 6.600 18 5 18c-2 0-2.700-2.500-3-5.500A5 5 0 0 1 7 7zM8 10v3M6.500 11.500h3M15.500 11h.01M17.500 13h.01"/></svg></i><div><h2>Trò chơi</h2><p>Bạn bật trò, app lo luật, lượt chơi và kết quả.</p></div></div>
+  <div class="cath"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5.500c-.3 3-1 5.500-3 5.500-1.600 0-2.200-2.500-4-2.500H9C7.200 15.500 6.600 18 5 18c-2 0-2.700-2.500-3-5.500A5 5 0 0 1 7 7zM8 10v3M6.500 11.500h3M15.500 11h.01M17.500 13h.01"/></svg></i><h2>Trò chơi</h2><p>Người xem chơi bằng bình luận, app lo luật và kết quả.</p></div>
   <div class="grid">
-    <button type="button" class="it2 big" data-i="g-croc"><img src="assets/art/g-croc.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Cá sấu khám răng</b><small>Mỗi người bấm một chiếc răng. Trúng răng đau là cá sấu cắn.</small></button>
-    <button type="button" class="it2" data-i="g-boss"><img src="assets/art/g-boss.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Đánh boss</b><small>Cả phòng cùng đánh quái, hạ xong vinh danh top 3.</small></button>
-    <button type="button" class="it2 big" data-i="g-pirate"><img src="assets/art/g-pirate.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Hải tặc đâm kiếm</b><small>Cắm kiếm vào thùng, trúng lỗ bẫy là hải tặc bay lên.</small></button>
-    <button type="button" class="it2" data-i="g-wheel"><img src="assets/art/g-wheel.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Vòng quay</b><small>Mỗi món quà quay một lượt, dừng ô nào làm thử thách ô đó.</small></button>
-    <button type="button" class="it2" data-i="g-tug"><img src="assets/art/g-tug.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Kéo co</b><small>Bình luận 1 hoặc 2 để vào đội rồi kéo. Quà kéo mạnh hơn.</small></button>
-    <button type="button" class="it2" data-i="g-race"><img src="assets/art/g-race.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Đua thú</b><small>Bốn con thú, bốn làn. Cổ vũ bằng bình luận, tặng quà để chạy nhanh hơn.</small></button>
-    <button type="button" class="it2" data-i="g-jenga"><img src="assets/art/g-jenga.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Rút gỗ</b><small>Rút từng thanh khỏi tháp, ai làm đổ là thua.</small></button>
-    <button type="button" class="it2" data-i="g-balloon"><img src="assets/art/g-balloon.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Bơm bóng bay</b><small>Thay nhau bơm, trúng lần bóng nổ là thua.</small></button>
-    <button type="button" class="it2" data-i="g-fish"><img src="assets/art/g-fish.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Câu cá</b><small>Bình luận để quăng câu, quà lớn dễ ra cá hiếm.</small></button>
-    <button type="button" class="it2" data-i="g-guess"><img src="assets/art/g-guess.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Đoán số</b><small>Đoán số trong két sắt, màn hình báo lớn hay nhỏ hơn.</small></button>
-    <button type="button" class="it2" data-i="g-chain"><img src="assets/art/g-chain.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Nối từ</b><small>Nối từ hai tiếng, mỗi từ đúng thêm một toa tàu.</small></button>
-    <button type="button" class="it2" data-i="g-word"><img src="assets/art/g-word.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Đoán ô chữ</b><small>Bình luận chữ cái để lật ô, tặng quà để mở giúp một ô.</small></button>
-    <button type="button" class="it2" data-i="g-quiz"><img src="assets/art/g-quiz.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Đấu trí</b><small>Đố vui A, B, C, D. Hết game hiện bảng xếp hạng.</small></button>
-    <button type="button" class="it2" data-i="g-count"><img src="assets/art/g-count.webp" alt="" width="720" height="450" loading="lazy" decoding="async"><b>Đếm tiếp sức</b><small>Cả phòng đếm 1, 2, 3… Sai một số là về 0.</small></button>
+    <button type="button" class="it big auto" data-c="casau" style="--y:50%"><span class="ph"><img src="assets/quay/casau.webp" alt="" loading="lazy" decoding="async"></span><b>Cá sấu khám răng</b><small>Bình luận số răng để bấm. Trúng răng đau là cá sấu cắn.</small></button>
+    <button type="button" class="it" data-c="boss" style="--y:50%"><span class="ph"><img src="assets/quay/boss.webp" alt="" loading="lazy" decoding="async"></span><b>Đánh boss</b><small>Cả phòng cùng đánh quái, hạ xong vinh danh top 3.</small></button>
+    <button type="button" class="it" data-c="vongquay" style="--y:50%"><span class="ph"><img src="assets/quay/vongquay.webp" alt="" loading="lazy" decoding="async"></span><b>Vòng quay</b><small>Mỗi món quà quay một lượt, dừng ô nào làm thử thách ô đó.</small></button>
+    <button type="button" class="it big auto" data-c="haitac" style="--y:50%"><span class="ph"><img src="assets/quay/haitac.webp" alt="" loading="lazy" decoding="async"></span><b>Hải tặc đâm kiếm</b><small>Cắm kiếm vào thùng, trúng lỗ bẫy là hải tặc bay lên.</small></button>
+    <button type="button" class="it" data-c="keoco" style="--y:50%"><span class="ph"><img src="assets/quay/keoco.webp" alt="" loading="lazy" decoding="async"></span><b>Kéo co</b><small>Bình luận 1 hoặc 2 để vào đội rồi kéo. Quà kéo mạnh hơn.</small></button>
+    <button type="button" class="it" data-c="duathu" style="--y:50%"><span class="ph"><img src="assets/quay/duathu.webp" alt="" loading="lazy" decoding="async"></span><b>Đua thú</b><small>Bốn con thú, bốn làn. Tặng quà để chạy nhanh hơn.</small></button>
+    <button type="button" class="it" data-c="rutgo" style="--y:50%"><span class="ph"><img src="assets/quay/rutgo.webp" alt="" loading="lazy" decoding="async"></span><b>Rút gỗ</b><small>Rút từng thanh khỏi tháp, ai làm đổ là thua.</small></button>
+    <button type="button" class="it" data-c="bongbay" style="--y:50%"><span class="ph"><img src="assets/quay/bongbay.webp" alt="" loading="lazy" decoding="async"></span><b>Bơm bóng bay</b><small>Thay nhau bơm, trúng lần bóng nổ là thua.</small></button>
+    <button type="button" class="it" data-c="cauca" style="--y:50%"><span class="ph"><img src="assets/quay/cauca.webp" alt="" loading="lazy" decoding="async"></span><b>Câu cá</b><small>Bình luận để quăng câu, quà lớn dễ ra cá hiếm.</small></button>
+    <button type="button" class="it" data-c="doanso" style="--y:50%"><span class="ph"><img src="assets/quay/doanso.webp" alt="" loading="lazy" decoding="async"></span><b>Đoán số</b><small>Đoán số trong két sắt, màn hình báo lớn hay nhỏ hơn.</small></button>
+    <button type="button" class="it" data-c="noitu" style="--y:50%"><span class="ph"><img src="assets/quay/noitu.webp" alt="" loading="lazy" decoding="async"></span><b>Nối từ</b><small>Nối từ hai tiếng, mỗi từ đúng thêm một toa tàu.</small></button>
+    <button type="button" class="it" data-c="ochu" style="--y:50%"><span class="ph"><img src="assets/quay/ochu.webp" alt="" loading="lazy" decoding="async"></span><b>Đoán ô chữ</b><small>Bình luận chữ cái để lật ô, tặng quà để mở giúp một ô.</small></button>
+    <button type="button" class="it" data-c="dautri" style="--y:50%"><span class="ph"><img src="assets/quay/dautri.webp" alt="" loading="lazy" decoding="async"></span><b>Đấu trí</b><small>Đố vui A, B, C, D. Hết game hiện bảng xếp hạng.</small></button>
+    <button type="button" class="it" data-c="demtiep" style="--y:50%"><span class="ph"><img src="assets/quay/demtiep.webp" alt="" loading="lazy" decoding="async"></span><b>Đếm tiếp sức</b><small>Cả phòng đếm 1, 2, 3. Sai một số là về 0.</small></button>
   </div>
 </div>
 <div class="cat c-hu" id="hu-qua">
-  <div class="cath"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3H7zM8 6c0 2-3 2.500-3 6v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6c0-3.500-3-4-3-6M5 13c3-1.500 5 1.500 8 0s4-1 6-.5"/></svg></i><div><h2>Hũ quà</h2><p>Mỗi mẫu hũ đều chuyển động trên màn live. Bấm để xem.</p></div></div>
+  <div class="cath"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3H7zM8 6c0 2-3 2.500-3 6v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6c0-3.500-3-4-3-6M5 13c3-1.500 5 1.500 8 0s4-1 6-.5"/></svg></i><h2>Hũ quà</h2><p>28 mẫu hũ, mẫu nào cũng chuyển động trên màn live.</p></div>
   <div class="hub">
-    <div class="big-j"><img id="jar" src="assets/hu/to/cavang.webp" alt="Hũ quà: Lâu đài cá vàng" width="640" height="640" loading="lazy"></div>
-    <div>
-      <p class="jname" id="jname" aria-live="polite">Lâu đài cá vàng</p>
-      <div class="pick" role="group" aria-label="Mẫu hũ">
+    <figure class="jarbox"><img id="jar" src="assets/hu/to/cavang.webp" alt="Hũ quà: Lâu đài cá vàng" width="640" height="640" loading="lazy"><figcaption id="jname" aria-live="polite">Lâu đài cá vàng</figcaption></figure>
+    <div class="pick" role="group" aria-label="Mẫu hũ">
         <button type="button" data-h="daonhietdoi" aria-pressed="false" aria-label="Đảo nhiệt đới" title="Đảo nhiệt đới"><img src="assets/hu/daonhietdoi.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
         <button type="button" data-h="cauvong" aria-pressed="false" aria-label="Cầu vồng dưới nước" title="Cầu vồng dưới nước"><img src="assets/hu/cauvong.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
         <button type="button" data-h="saobien" aria-pressed="false" aria-label="Sao biển xanh" title="Sao biển xanh"><img src="assets/hu/saobien.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
@@ -156,26 +135,22 @@
         <button type="button" data-h="laudai" aria-pressed="false" aria-label="Lâu đài đêm trăng" title="Lâu đài đêm trăng"><img src="assets/hu/laudai.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
         <button type="button" data-h="ngungon" aria-pressed="false" aria-label="Bé ngủ ngon" title="Bé ngủ ngon"><img src="assets/hu/ngungon.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
       </div>
-    </div>
+
   </div>
-  <div class="swim"><p>Thả thêm cá vào hũ: 22 loài</p><div aria-hidden="true"><div><img src="assets/ca/goldfish.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/koi.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/betta.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/clown.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/guppy.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/angel.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/neon.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/discus.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/arowana.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/flower.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/parrot.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/barb.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/sword.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/tang.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/yellow.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/butterfly.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/idol.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/emperor.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/lion.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/mandarin.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/puffer.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/shark.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/goldfish.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/koi.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/betta.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/clown.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/guppy.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/angel.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/neon.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/discus.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/arowana.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/flower.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/parrot.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/barb.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/sword.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/tang.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/yellow.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/butterfly.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/idol.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/emperor.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/lion.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/mandarin.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/puffer.webp" alt="" width="148" height="92" loading="lazy" decoding="async"><img src="assets/ca/shark.webp" alt="" width="148" height="92" loading="lazy" decoding="async"></div></div></div>
 </div>
 </section>
 
 <section id="cai-dat" aria-labelledby="cd">
   <h2 id="cd">Cài một lần, lần sau chỉ bấm START</h2>
-  <ol class="steps">
-    <li><h3>Cài NBTopLive</h3><p>Giải nén file cài, bấm đúp <code>CAI DAT.bat</code>. Biểu tượng hiện ngoài Desktop.</p></li>
-    <li><h3>Nhập license key</h3><p>Mở app, dán key bạn nhận được. Chỉ cần nhập một lần trên máy đó.</p></li>
-    <li><h3>Dán link overlay</h3><p>Trong TikTok LIVE Studio, chọn Thêm nguồn, Liên kết rồi dán <code>localhost:3000/overlay.html</code></p></li>
-    <li><h3>Nhập ID, bấm START</h3><p>Gõ ID TikTok của kênh rồi bấm START. Quà tới là hiệu ứng chạy.</p></li>
-  </ol>
-  <div class="get" id="tai-ve">
-    <div data-soon><h3>Bản cài sắp mở tải</h3><p>Nhắn cho NBTopLive để nhận license key và được báo ngay khi có bản cài. Cần máy tính Windows 64-bit.</p></div>
-    <div data-soon><a class="btn red" href="https://zalo.me/0334679170" target="_blank" rel="noopener">Nhận license key</a></div>
-    <div data-dl hidden><h3>Tải bản cài cho Windows 64-bit</h3><p>File .zip khoảng 250 MB. Hoặc mở PowerShell, dán dòng lệnh dưới đây: bộ cài tự tải, kiểm tra mã SHA256 rồi cài.</p></div>
-    <div data-dl hidden><a class="btn red" id="zip">Tải về</a></div>
-    <div class="cmd" data-dl hidden><code id="cmd"></code><button class="btn red sm" type="button" id="copy">Sao chép</button></div>
+  <div class="setup">
+    <ol class="steps">
+      <li><h3>Cài NBTopLive</h3><p>Giải nén file cài, bấm đúp <code>CAI DAT.bat</code>. Biểu tượng hiện ngoài Desktop.</p></li>
+      <li><h3>Nhập license key</h3><p>Mở app, dán key bạn nhận được. Mỗi máy chỉ cần nhập một lần.</p></li>
+      <li><h3>Dán link overlay</h3><p>Trong TikTok LIVE Studio, chọn Thêm nguồn, Liên kết rồi dán link app đưa sẵn.</p></li>
+      <li><h3>Nhập ID, bấm START</h3><p>Gõ ID TikTok của kênh. Không cần đăng nhập, không cần mật khẩu.</p></li>
+    </ol>
+    <figure class="win"><img id="shot" src="assets/app/ket-noi.webp" alt="Cửa sổ NBTopLive, mục Kết nối" width="1920" height="1290" loading="lazy">
+      <figcaption role="group" aria-label="Xem màn hình app"><button type="button" data-s="ket-noi" aria-pressed="true">Kết nối</button><button type="button" data-s="hu-qua" aria-pressed="false">Hũ quà</button><button type="button" data-s="tro-choi" aria-pressed="false">Trò chơi</button></figcaption></figure>
   </div>
 </section>
 
@@ -192,23 +167,29 @@
   </div>
 </section>
 
-<section class="end" aria-labelledby="ec">
-  <h2 id="ec">Khán giả tới rồi, mở màn thôi.</h2>
-  <p>Nhắn một tin để nhận license key và được hướng dẫn cài đặt.</p>
-  <div class="cta"><a class="btn red" href="https://zalo.me/0334679170" target="_blank" rel="noopener">Nhận key qua Zalo</a><a class="btn line" href="https://m.me/nguyenbinhltv" target="_blank" rel="noopener">Nhắn Messenger</a></div>
-  <div class="crowd" aria-hidden="true"><img src="assets/be/girl.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/girl2.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/girl3.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/boy.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/boy2.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/bob.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/braid.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/nonla.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/cap.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/curly.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/specs.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/princess.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/santa.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/bunny.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/cat.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/dino.webp" alt="" width="124" height="112" loading="lazy" decoding="async"><img src="assets/be/bear.webp" alt="" width="124" height="112" loading="lazy" decoding="async"></div>
+<section class="get" id="tai-ve" aria-labelledby="tv">
+  <div class="gl1">
+    <h2 id="tv">Tải về, tối nay live khác liền</h2>
+    <div data-soon><p>Bản cài đang được gửi trực tiếp qua Zalo cùng license key. Nhắn một câu “cho mình xin NBTopLive” là được. Cần máy tính Windows 64-bit.</p>
+      <div class="cta"><a class="btn yel huge" href="https://zalo.me/0334679170" target="_blank" rel="noopener">Nhận bản cài qua Zalo</a><a class="btn soft" href="https://m.me/nguyenbinhltv" target="_blank" rel="noopener">Nhắn Messenger</a></div></div>
+    <div data-dl hidden><p>File .zip khoảng 250 MB, cho Windows 64-bit. Hoặc mở PowerShell, dán dòng lệnh dưới đây: bộ cài tự tải, kiểm tra mã SHA256 rồi cài.</p>
+      <div class="cta"><a class="btn yel huge" id="zip"><svg class="dl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5.5-5L12 15.500 17.500 10M4 21h16"/></svg>Tải về cho Windows</a></div>
+      <div class="cmd"><code id="cmd"></code><button class="btn soft" type="button" id="copy">Sao chép</button></div></div>
+  </div>
+  <img src="assets/hu/to/tuiphuc.webp" alt="" width="640" height="640" loading="lazy">
 </section>
-</main>
 <footer class="foot"><div>
   <img src="assets/logo.png" alt="NBTopLive" width="96" height="60" loading="lazy">
   <nav aria-label="Chân trang"><a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a><a href="dieu-khoan-su-dung.html">Điều khoản sử dụng</a></nav>
   <p>© <span id="yr">2026</span> NBTopLive. Không liên kết với TikTok.</p>
 </div></footer>
+</main>
 </div>
-</div>
+
 <dialog id="dlg" aria-labelledby="dT">
-  <img id="dI" alt="" width="720" height="450">
-  <div class="dt"><div><h3 id="dT"></h3><p id="dP"></p></div><div class="dn"><button class="rb" type="button" id="dA" aria-label="Tính năng trước"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button class="rb" type="button" id="dB" aria-label="Tính năng sau"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
+  <video id="dV" muted loop playsinline></video>
+  <div class="dt"><h3 id="dT"></h3><p id="dP"></p><a class="btn yel" href="#tai-ve" id="dG"><svg class="dl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5.5-5L12 15.500 17.500 10M4 21h16"/></svg>Tải về</a>
+    <div class="dn"><button class="rb" type="button" id="dA" aria-label="Tính năng trước"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button class="rb" type="button" id="dB" aria-label="Tính năng sau"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
   <button class="rb close" type="button" id="dX" aria-label="Đóng"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
