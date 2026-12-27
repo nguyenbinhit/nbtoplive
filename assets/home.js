@@ -66,10 +66,25 @@ finds.forEach(f => { f.oninput = () => {
   cards.forEach(c => { c.hidden = !!q && !flat(c.textContent).includes(q); });
   cats.forEach(k => { const own = k.querySelectorAll('.it'), n = own.length ? [...own].filter(c => !c.hidden).length : [...k.querySelectorAll('[data-h]')].filter(b => !(b.hidden = !!q && !flat('hũ quà ' + b.title).includes(q))).length; k.hidden = !!q && !n; hit += n; });
   el('kham-pha').classList.toggle('finding', !!q);
-  el('none').hidden = !q || hit > 0; el('none').textContent = 'Không thấy “' + f.value.trim() + '” trên trang này. Trang chỉ giới thiệu một phần, app có đủ 14 trò chơi và 28 mẫu hũ.';
+  el('none').hidden = !q || hit > 0; el('none').textContent = 'Không thấy “' + f.value.trim() + '” trên trang này. Trang chỉ giới thiệu một phần, app có đủ 14 trò chơi và 48 mẫu hũ.';
   if (q && f.closest('.side')) el('kham-pha').scrollIntoView();
 }; });
 
 // Thanh bên sáng theo nhóm đang xem
 const io = new IntersectionObserver(es => es.forEach(e => document.querySelector('.tiles a[href="#' + e.target.id + '"]').classList.toggle('on', e.isIntersecting)), { rootMargin: '-45% 0px -50% 0px' });
 cats.forEach(c => io.observe(c));
+
+// ===== THÔNG BÁO BỘ TẾT: hiện giữa trang khi vào web, mỗi lần mở trình duyệt một lần, tự thôi hiện sau ngày này =====
+const TET_END = '2027-03-01';
+const tet = el('tet'), seen = () => { try { return sessionStorage.getItem('nbtl-tet'); } catch { return null; } };
+let scene3d = null;
+const openTet = () => {
+  if (tet.open || document.querySelector('dialog[open]')) return;
+  tet.querySelectorAll('[data-src]').forEach(i => { i.src = i.dataset.src; }); // ảnh tĩnh, thay bằng cảnh 3D khi nạp xong
+  tet.showModal(); try { sessionStorage.setItem('nbtl-tet', '1'); } catch {}
+  import('./tet.js').then(m => m.mount(tet, el('tC'), tet.querySelector('.tspot'))).then(s => { if (!tet.open) return s.stop(); scene3d = s; tet.classList.add('gl'); }).catch(() => {});
+};
+tet.querySelectorAll('[data-x], [data-get]').forEach(b => b.addEventListener('click', () => tet.close()));
+tet.addEventListener('click', e => { if (e.target === tet) tet.close(); });
+tet.addEventListener('close', () => { tet.classList.remove('gl'); if (scene3d) scene3d.stop(); scene3d = null; if (!calm) live.play().catch(() => {}); });
+if (new URLSearchParams(location.search).has('tet') || (!seen() && Date.now() < Date.parse(TET_END))) setTimeout(openTet, 600);
